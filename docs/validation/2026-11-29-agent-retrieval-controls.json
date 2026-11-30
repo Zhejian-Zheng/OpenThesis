@@ -1,0 +1,148 @@
+{
+  "scope": "synthetic_retrieval_regression_comparison",
+  "label_source": "author_defined_synthetic_controls",
+  "semantic_quality_measured": false,
+  "model_called": false,
+  "dify_called": false,
+  "case_count": 8,
+  "before_passed": 3,
+  "after_passed": 8,
+  "cases": [
+    {
+      "id": "english-control",
+      "expected_first": "target",
+      "required_ids": [],
+      "expected_empty": false,
+      "before": {
+        "ids": [
+          "target"
+        ],
+        "passed": true
+      },
+      "after": {
+        "ids": [
+          "target"
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "token-boundary",
+      "expected_first": "exact",
+      "required_ids": [],
+      "expected_empty": false,
+      "before": {
+        "ids": [
+          "substring",
+          "exact"
+        ],
+        "passed": false
+      },
+      "after": {
+        "ids": [
+          "exact"
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "chinese-question",
+      "expected_first": "target",
+      "required_ids": [],
+      "expected_empty": false,
+      "before": {
+        "ids": [],
+        "passed": false
+      },
+      "after": {
+        "ids": [
+          "target"
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "duplicate-diversity",
+      "expected_first": null,
+      "required_ids": [
+        "complement"
+      ],
+      "expected_empty": false,
+      "before": {
+        "ids": [
+          "duplicate-0",
+          "duplicate-1",
+          "duplicate-2",
+          "duplicate-3",
+          "duplicate-4",
+          "duplicate-5",
+          "duplicate-6",
+          "duplicate-7"
+        ],
+        "passed": false
+      },
+      "after": {
+        "ids": [
+          "duplicate-0",
+          "complement"
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "no-answer",
+      "expected_first": null,
+      "required_ids": [],
+      "expected_empty": true,
+      "before": {
+        "ids": [],
+        "passed": true
+      },
+      "after": {
+        "ids": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "empty-query",
+      "expected_first": null,
+      "required_ids": [],
+      "expected_empty": true,
+      "before": {
+        "ids": [],
+        "passed": true
+      },
+      "after": {
+        "ids": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "late-evidence-window",
+      "before": {
+        "start": 0,
+        "passed": false
+      },
+      "after": {
+        "start": 2930,
+        "passed": true
+      }
+    },
+    {
+      "id": "indexed-paper-complement",
+      "before": {
+        "ids": [
+          "intro"
+        ],
+        "passed": false
+      },
+      "after": {
+        "ids": [
+          "intro",
+          "experiment"
+        ],
+        "passed": true
+      }
+    }
+  ]
+}

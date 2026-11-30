@@ -1,0 +1,52 @@
+{
+  "check": "pdf_input_streaming_http",
+  "checked_at": "2026-11-29T07:42:36.190465+00:00",
+  "model": "scripted_fixture",
+  "source_pdf_bytes": 633805,
+  "source_pdf_sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+  "checks": [
+    {
+      "input": "uploaded_pdf",
+      "task_id": "a68e82ab-6697-4171-b3e3-4893c66d4826",
+      "status": "partial",
+      "first_draft_seconds": 0.771,
+      "terminal_seconds": 1.446,
+      "reconnected_after_id": 30,
+      "duplicate_events": false,
+      "pdf_sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+      "first_catalog_count": 24,
+      "next_catalog_offset": 24,
+      "usage": {
+        "tool_calls": 2,
+        "model_requests": 3,
+        "total_tokens": 60,
+        "citation_check": "provenance_only",
+        "context_peak_input_bytes": 16321,
+        "context_input_limit_bytes": 48000,
+        "context_compactions": 0
+      }
+    },
+    {
+      "input": "paper_url",
+      "task_id": "563576de-c5e7-46da-93be-8f80522365e0",
+      "status": "partial",
+      "first_draft_seconds": 33.928,
+      "terminal_seconds": 34.601,
+      "reconnected_after_id": 52,
+      "duplicate_events": false,
+      "pdf_sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+      "first_catalog_count": 24,
+      "next_catalog_offset": 24,
+      "usage": {
+        "tool_calls": 2,
+        "model_requests": 3,
+        "total_tokens": 60,
+        "citation_check": "provenance_only",
+        "context_peak_input_bytes": 13633,
+        "context_input_limit_bytes": 48000,
+        "context_compactions": 0
+      }
+    }
+  ],
+  "status": "passed"
+}

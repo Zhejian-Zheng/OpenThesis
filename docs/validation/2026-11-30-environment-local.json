@@ -1,0 +1,50 @@
+{
+  "scope": "environment_connectivity_not_research_quality",
+  "checked_at": "2026-11-30T02:41:09.526327+00:00",
+  "configuration": {
+    "configuration_valid": true,
+    "mode": "live",
+    "live_model_ready": true,
+    "knowledge_backend": "local",
+    "guidance_backend": "local",
+    "guidance_enabled": true,
+    "model_base_override_configured": true,
+    "guidance_dify_configured": true,
+    "research_mcp": {
+      "enabled": true,
+      "docling_installed": true,
+      "firecrawl_transport": "cli",
+      "firecrawl_cli_installed": true
+    },
+    "dify_configured": false,
+    "database_backend": "sqlite",
+    "external_connections_verified": false,
+    "versions": {
+      "openthesis": "0.1.0",
+      "openai-agents": "0.26.0",
+      "pypdf": "6.21.4",
+      "psutil": "7.2.2"
+    },
+    "missing_for_live": []
+  },
+  "network_checks_requested": false,
+  "secrets_or_provider_bodies_saved": false,
+  "env_modified": false,
+  "duplicate_known_env_keys": [
+    "OPENTHESIS_KNOWLEDGE_BACKEND",
+    "OPENTHESIS_MODE"
+  ],
+  "checks": {
+    "database": {
+      "status": "passed",
+      "temporary_table_read_write": true,
+      "missing_business_tables": [],
+      "business_rows_modified": false,
+      "elapsed_seconds": 0.07
+    },
+    "local_server": {
+      "status": "not_running",
+      "elapsed_seconds": 0.06
+    }
+  }
+}

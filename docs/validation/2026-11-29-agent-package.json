@@ -1,0 +1,11 @@
+{
+  "scope": "installed_wheel_verification",
+  "outside_repo_cwd": "/private/tmp",
+  "installed_package": "/private/tmp/openthesis-agent-installed/openthesis",
+  "unit_count": 18,
+  "source_count": 11,
+  "guidance_controls": 50,
+  "expectations_failed": 0,
+  "unicode_tokens_checked": true,
+  "blank_reasoning_preserves_default": true
+}

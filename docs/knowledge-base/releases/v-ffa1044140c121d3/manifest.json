@@ -1,0 +1,30 @@
+{
+  "catalog_version": "ffa1044140c121d3e11bc6de1c9f42513fa50aefdcf634b26bda0ba0ff4978ac",
+  "files": {
+    "OpenThesis学术知识库.md": "aae20adf5796ae27cb705767571580a96cde4e529b3f858510c6d4972e8c2720",
+    "sources.json": "491f8a520048c9d84e2b112f2e62a3209904c54de09b1f5ed717957a9df58e9d",
+    "units/academic-sft.md": "511bb7597b5d59b466c3f208ee715ac686647774f45dfa973136e914bc5be7a1",
+    "units/argument-chain.md": "4a22b9c1fb86f3d672bfcd9990213af9578a9e9b3d26154dea777ee9cbe77a4e",
+    "units/atomic-claims.md": "3ad536df7312885adee9a6e18cb1ad613201e6c0bd352171fe3d96db232e579b",
+    "units/bilingual-retrieval.md": "69a2cee6b9198e4f652864df88d55ed360d38c7c8d5dd6b8e69816084bab5d05",
+    "units/citation-provenance.md": "1b45b21e98ad7596cde12bf5dd0ea241a3f3baa4187ca25da93023425d509631",
+    "units/core-contribution.md": "f91aa07314b2ac834be46c1a0fdff31857a724f857aead57c8dd165a22d9cd76",
+    "units/counterevidence.md": "a3530808e08aecaa17b3354ce73cc1dc051674e724105f31e5a4b46437f55846",
+    "units/dataset-governance.md": "3126a7a29e24a3c6d7699c46faf65faa86a23a73094a699663343323b8ce4110",
+    "units/efficient-adaptation.md": "4e98faece7fd06e7e47e57892d420d6e1c4d2f1d6d2a01a6cdcbff1d71bb1fd9",
+    "units/evaluation-protocol.md": "7437133c347f63e31ddd0297250f9dfc235ebef6e512519dbb50de698fb0be7e",
+    "units/evidence-relations.md": "595c4efe1b1100f0296217757477fe5cf7fdc53e1f2da60f2e23b04125ec8d77",
+    "units/experiment-comparison.md": "88b24ac1f1d994059899faea0af91a449fe17512c7adaedf5f263874bdb2f7a8",
+    "units/grounded-qa.md": "3a02480b64a2c0aa72702252df82a8bcc8b63228fefc1c8c513e89077232b177",
+    "units/method-conditions.md": "ac7346376a7c1a2d27951ea0db3aca3da0e80f3fcf0e42adb6a4f71024547662",
+    "units/numeric-tables.md": "3e3920e73ce2b3eb21fdfd0c9ec8c0186992bb62e8631762bbc04140f33a8c6c",
+    "units/paper-reading.md": "a31a409888ff26a1c36ce036908581dd903d332c5b6462a9c815ef923cc98ccc",
+    "units/research-stopping.md": "8bf963cd11d8d23b156f7a8b23b309b2b87a63c4b34c77da894d9eff9e9458b9",
+    "units/scientific-synthesis.md": "068ecba368999ba9ed4e4fd4c7125cb6ddccd0a79138efd44b8d42b44a96fa73"
+  },
+  "human_reviewed": false,
+  "schema_version": 1,
+  "scope": "method_guidance_not_paper_evidence",
+  "source_count": 11,
+  "unit_count": 18
+}

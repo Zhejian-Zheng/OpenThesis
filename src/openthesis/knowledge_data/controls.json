@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "positive-01",
+      "query": "如何识别论文核心贡献",
+      "expected_ids": [
+        "core-contribution"
+      ]
+    },
+    {
+      "id": "positive-02",
+      "query": "论文的一句话核心论点应该包含什么",
+      "expected_ids": [
+        "core-contribution"
+      ]
+    },
+    {
+      "id": "positive-03",
+      "query": "main contribution novelty central claim",
+      "expected_ids": [
+        "core-contribution"
+      ]
+    },
+    {
+      "id": "positive-04",
+      "query": "如何按章节精读论文并检查附录",
+      "expected_ids": [
+        "paper-reading"
+      ]
+    },
+    {
+      "id": "positive-05",
+      "query": "full paper reading appendix section",
+      "expected_ids": [
+        "paper-reading"
+      ]
+    },
+    {
+      "id": "positive-06",
+      "query": "怎样把一句复杂结论拆为原子主张",
+      "expected_ids": [
+        "atomic-claims"
+      ]
+    },
+    {
+      "id": "positive-07",
+      "query": "atomic claim decomposition hypothesis",
+      "expected_ids": [
+        "atomic-claims"
+      ]
+    },
+    {
+      "id": "positive-08",
+      "query": "证据支持反驳和不足如何区分",
+      "expected_ids": [
+        "evidence-relations"
+      ]
+    },
+    {
+      "id": "positive-09",
+      "query": "entailment refutes insufficient evidence",
+      "expected_ids": [
+        "evidence-relations"
+      ]
+    },
+    {
+      "id": "positive-10",
+      "query": "为什么相关片段不一定支持主张",
+      "expected_ids": [
+        "evidence-relations"
+      ]
+    },
+    {
+      "id": "positive-11",
+      "query": "怎样追踪作者的论证和证据链",
+      "expected_ids": [
+        "argument-chain"
+      ]
+    },
+    {
+      "id": "positive-12",
+      "query": "argument warrant qualifier counterevidence",
+      "expected_ids": [
+        "argument-chain"
+      ]
+    },
+    {
+      "id": "positive-13",
+      "query": "如何提取方法和实验条件",
+      "expected_ids": [
+        "method-conditions"
+      ]
+    },
+    {
+      "id": "positive-14",
+      "query": "training inference configuration method assumptions",
+      "expected_ids": [
+        "method-conditions"
+      ]
+    },
+    {
+      "id": "positive-15",
+      "query": "表格数值单位和脚注怎么核查",
+      "expected_ids": [
+        "numeric-tables"
+      ]
+    },
+    {
+      "id": "positive-16",
+      "query": "table numeric units percentage points",
+      "expected_ids": [
+        "numeric-tables"
+      ]
+    },
+    {
+      "id": "positive-17",
+      "query": "解析的实验表格列顺序乱了怎么办",
+      "expected_ids": [
+        "numeric-tables"
+      ]
+    },
+    {
+      "id": "positive-18",
+      "query": "两篇论文实验条件不一致可以排名吗",
+      "expected_ids": [
+        "experiment-comparison"
+      ]
+    },
+    {
+      "id": "positive-19",
+      "query": "dataset split metric baseline comparability",
+      "expected_ids": [
+        "experiment-comparison"
+      ]
+    },
+    {
+      "id": "positive-20",
+      "query": "同名指标是否说明实验可比",
+      "expected_ids": [
+        "experiment-comparison"
+      ]
+    },
+    {
+      "id": "positive-21",
+      "query": "如何寻找论文局限与失败案例",
+      "expected_ids": [
+        "counterevidence"
+      ]
+    },
+    {
+      "id": "positive-22",
+      "query": "limitations ablation robustness failure cases",
+      "expected_ids": [
+        "counterevidence"
+      ]
+    },
+    {
+      "id": "positive-23",
+      "query": "引用摘录页码哈希和版本怎么记录",
+      "expected_ids": [
+        "citation-provenance"
+      ]
+    },
+    {
+      "id": "positive-24",
+      "query": "citation exact quote PDF page source integrity",
+      "expected_ids": [
+        "citation-provenance"
+      ]
+    },
+    {
+      "id": "positive-25",
+      "query": "论文没有回答这个问题时如何拒答",
+      "expected_ids": [
+        "grounded-qa"
+      ]
+    },
+    {
+      "id": "positive-26",
+      "query": "unanswerable grounded question answering abstention",
+      "expected_ids": [
+        "grounded-qa"
+      ]
+    },
+    {
+      "id": "positive-27",
+      "query": "问答中只有部分证据如何回答",
+      "expected_ids": [
+        "grounded-qa"
+      ]
+    },
+    {
+      "id": "positive-28",
+      "query": "中文问题查英文论文怎样扩展术语",
+      "expected_ids": [
+        "bilingual-retrieval"
+      ]
+    },
+    {
+      "id": "positive-29",
+      "query": "bilingual acronym query expansion DOI",
+      "expected_ids": [
+        "bilingual-retrieval"
+      ]
+    },
+    {
+      "id": "positive-30",
+      "query": "怎样综合多篇论文的观点和冲突",
+      "expected_ids": [
+        "scientific-synthesis"
+      ]
+    },
+    {
+      "id": "positive-31",
+      "query": "survey synthesis disagreement attribution",
+      "expected_ids": [
+        "scientific-synthesis"
+      ]
+    },
+    {
+      "id": "positive-32",
+      "query": "研究预算耗尽但证据仍不足怎么办",
+      "expected_ids": [
+        "research-stopping"
+      ]
+    },
+    {
+      "id": "positive-33",
+      "query": "stopping retrieval budget information gap",
+      "expected_ids": [
+        "research-stopping"
+      ]
+    },
+    {
+      "id": "positive-34",
+      "query": "如何构造学术监督微调的指令样本",
+      "expected_ids": [
+        "academic-sft"
+      ]
+    },
+    {
+      "id": "positive-35",
+      "query": "scientific instruction tuning SFT candidate review",
+      "expected_ids": [
+        "academic-sft"
+      ]
+    },
+    {
+      "id": "positive-36",
+      "query": "怎样按论文族划分训练开发测试防止泄漏",
+      "expected_ids": [
+        "dataset-governance"
+      ]
+    },
+    {
+      "id": "positive-37",
+      "query": "paper family split train dev test leakage license",
+      "expected_ids": [
+        "dataset-governance"
+      ]
+    },
+    {
+      "id": "positive-38",
+      "query": "怎样评测检索引用和用户理解时间",
+      "expected_ids": [
+        "evaluation-protocol"
+      ]
+    },
+    {
+      "id": "positive-39",
+      "query": "Recall MRR evaluation latency cost ablation",
+      "expected_ids": [
+        "evaluation-protocol"
+      ]
+    },
+    {
+      "id": "positive-40",
+      "query": "LoRA QLoRA量化低秩适配需要怎样验证资源",
+      "expected_ids": [
+        "efficient-adaptation"
+      ]
+    },
+    {
+      "id": "negative-01",
+      "query": "明天杭州气温多少",
+      "expected_ids": []
+    },
+    {
+      "id": "negative-02",
+      "query": "推荐一家附近餐厅",
+      "expected_ids": []
+    },
+    {
+      "id": "negative-03",
+      "query": "怎样修理漏水水龙头",
+      "expected_ids": []
+    },
+    {
+      "id": "negative-04",
+      "query": "帮我预订飞机票",
+      "expected_ids": []
+    },
+    {
+      "id": "negative-05",
+      "query": "谁赢了昨晚足球比赛",
+      "expected_ids": []
+    },
+    {
+      "id": "negative-06",
+      "query": "今天美元兑换日元多少",
+      "expected_ids": []
+    },
+    {
+      "id": "negative-07",
+      "query": "推荐宠物猫粮品牌",
+      "expected_ids": []
+    },
+    {
+      "id": "negative-08",
+      "query": "创建一个生日提醒",
+      "expected_ids": []
+    },
+    {
+      "id": "negative-09",
+      "query": "如何烘焙草莓蛋糕",
+      "expected_ids": []
+    },
+    {
+      "id": "negative-10",
+      "query": "南京公交车末班几点",
+      "expected_ids": []
+    }
+  ]
+}

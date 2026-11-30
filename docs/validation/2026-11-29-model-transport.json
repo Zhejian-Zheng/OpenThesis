@@ -1,0 +1,9 @@
+{
+  "scope": "model_transport_probe",
+  "model": "deepseek-flash",
+  "status": "passed",
+  "private_values_logged": false,
+  "response_status": "completed",
+  "total_tokens": 9,
+  "elapsed_seconds": 0.61
+}

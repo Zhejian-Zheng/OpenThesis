@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Frozen ReAct v3 reference tasks. Tool/reference checked; no LLM evaluation run yet.
+     Use OpenAlex discovery, Docling actual pages, and Firecrawl project sources as needed.
+     PDF SHA-256: f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69 -->
+<evaluation>
+  <qa_pair>
+    <question>Find the paper introducing interleaved language-model reasoning and environment actions, by Shunyu Yao and collaborators. Confirm the title in its PDF and project site. What is its base arXiv ID without a version suffix?</question>
+    <answer>2210.03629</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Find that reasoning-and-acting paper through OpenAlex and read v3. In its first quantitative table, which exact model size is evaluated? Return the model identifier from the caption.</question>
+    <answer>PaLM-540B</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Locate ReAct v3, distinguish its PDF page index from printed page numbers, and find the first prompting-results table. What PDF page contains it?</question>
+    <answer>5</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>After identifying ReAct in the scholarly index, inspect v3 Table 1. For the plain ReAct method, excluding hybrid methods, what HotpotQA exact-match score is reported? Return the table's number.</question>
+    <answer>27.4</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Identify the ReAct paper and verify its v3 table labels. For the plain ReAct method in Table 1, what is Fever accuracy, rather than HotpotQA exact match?</question>
+    <answer>60.9</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Read ReAct v3 Table 1 after scholarly discovery. Compare the two hybrid method directions using HotpotQA EM only. What is the higher of their two scores?</question>
+    <answer>35.1</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Find ReAct v3 and read the first results table with its model caption. In Fever accuracy, how many percentage points separate CoT-SC followed by ReAct from plain ReAct? Return the positive difference to one decimal place.</question>
+    <answer>3.7</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Locate ReAct v3 and inspect the first results table. Avoid interpreting the supervised comparison as a prompting result: what Fever accuracy appears in the separately labelled supervised SoTA row?</question>
+    <answer>89.5</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Find ReAct v3, verify Table 1 compares HotpotQA and Fever, and locate the Standard prompting baseline. What is its Fever accuracy?</question>
+    <answer>57.1</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Identify the scholarly paper ReAct, then follow its public project page to the code repository, checking its title matches the paper. Return only the GitHub owner/repository path.</question>
+    <answer>ysymyth/ReAct</answer>
+  </qa_pair>
+</evaluation>

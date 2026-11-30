@@ -1,0 +1,12 @@
+{
+  "running_mode": "demo",
+  "running_schema_missing": [
+    "allow_cloud_knowledge"
+  ],
+  "invalid_probe_status": 422,
+  "validation_failure": "extra_forbidden",
+  "field": "allow_cloud_knowledge",
+  "active_tasks_before_restart": 0,
+  "same_repository_and_owner_verified": true,
+  "model_called": false
+}

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "model": "scripted_fixture",
+  "running_status_observed": true,
+  "incremental_draft_observed": true,
+  "verified_report_observed": true,
+  "pdf_download_link": true,
+  "evidence_directory_count": 33,
+  "whole_evidence_requests": [],
+  "page_errors": []
+}

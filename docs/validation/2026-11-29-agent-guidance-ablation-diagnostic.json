@@ -1,0 +1,60 @@
+{
+  "scope": "real_model_guidance_ablation_smoke",
+  "model": "deepseek-flash",
+  "paper_id": "2210.03629v3",
+  "pdf_sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+  "parsed_pages": 33,
+  "semantic_quality_measured": false,
+  "human_reviewed": false,
+  "fresh_external_sources_used": false,
+  "variants": [
+    {
+      "guidance_enabled": false,
+      "status": "failed",
+      "error_type": "ModelBehaviorError",
+      "error_summary": "Responses stream ended with terminal event `response.incomplete`. status=incomplete; incomplete_details=IncompleteDetails(reason='max_output_tokens').",
+      "elapsed_seconds": 38.45,
+      "observed_usage": {
+        "tool_calls": 14,
+        "model_requests": 8,
+        "total_tokens": 65954
+      },
+      "event_kinds": {
+        "queued": 1,
+        "running": 1,
+        "planning": 1,
+        "context_budget": 8,
+        "model_request": 8,
+        "model_usage": 7,
+        "context_usage": 7,
+        "evidence": 13,
+        "retrieval": 1,
+        "report_start": 1,
+        "report_delta": 1
+      }
+    },
+    {
+      "guidance_enabled": true,
+      "status": "failed",
+      "error_type": "ModelBehaviorError",
+      "error_summary": "Responses stream ended with terminal event `response.incomplete`. status=incomplete; incomplete_details=IncompleteDetails(reason='max_output_tokens').",
+      "elapsed_seconds": 42.74,
+      "observed_usage": {
+        "tool_calls": 11,
+        "model_requests": 7,
+        "total_tokens": 49407
+      },
+      "event_kinds": {
+        "queued": 1,
+        "running": 1,
+        "planning": 1,
+        "context_budget": 7,
+        "model_request": 7,
+        "model_usage": 6,
+        "context_usage": 6,
+        "retrieval": 3,
+        "evidence": 8
+      }
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "name": "synthetic-provenance-controls",
+  "description": "Synthetic controls for mechanical citation guards; not real papers or measured model accuracy. Includes known semantic gaps.",
+  "cases": [
+    {
+      "id": "supported-source",
+      "expected_provenance_valid": true,
+      "support_label": "supported",
+      "label_source": "synthetic_reference",
+      "report": {
+        "summary": "Model A scored 42.5 on Dataset A.",
+        "claims": [
+          {
+            "statement": "Model A scored 42.5 on Dataset A.",
+            "evidence_ids": [
+              "e1"
+            ],
+            "supporting_quotes": [
+              "Model A scored 42.5 on Dataset A."
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "paper_id": "synthetic-paper",
+          "title": "Synthetic control, not a real paper",
+          "source_url": "demo://provenance-controls",
+          "page": 1,
+          "text": "Model A scored 42.5 on Dataset A.",
+          "content_hash": "edb1ff723601cca1d2bb061432ef6c40592bddb9dd1592a273586a756b559b55"
+        }
+      ]
+    },
+    {
+      "id": "unknown-evidence",
+      "expected_provenance_valid": false,
+      "support_label": "unreviewed",
+      "label_source": "synthetic_reference",
+      "report": {
+        "summary": "A reported result.",
+        "claims": [
+          {
+            "statement": "A reported result.",
+            "evidence_ids": [
+              "missing"
+            ],
+            "supporting_quotes": [
+              "Model A scored 42.5 on Dataset A."
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "paper_id": "synthetic-paper",
+          "title": "Synthetic control, not a real paper",
+          "source_url": "demo://provenance-controls",
+          "page": 1,
+          "text": "Model A scored 42.5 on Dataset A.",
+          "content_hash": "edb1ff723601cca1d2bb061432ef6c40592bddb9dd1592a273586a756b559b55"
+        }
+      ]
+    },
+    {
+      "id": "fabricated-quote",
+      "expected_provenance_valid": false,
+      "support_label": "unsupported",
+      "label_source": "synthetic_reference",
+      "report": {
+        "summary": "Model A scored 99.0.",
+        "claims": [
+          {
+            "statement": "Model A scored 99.0.",
+            "evidence_ids": [
+              "e1"
+            ],
+            "supporting_quotes": [
+              "Model A scored 99.0 on Dataset A."
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "paper_id": "synthetic-paper",
+          "title": "Synthetic control, not a real paper",
+          "source_url": "demo://provenance-controls",
+          "page": 1,
+          "text": "Model A scored 42.5 on Dataset A.",
+          "content_hash": "edb1ff723601cca1d2bb061432ef6c40592bddb9dd1592a273586a756b559b55"
+        }
+      ]
+    },
+    {
+      "id": "missing-hash",
+      "expected_provenance_valid": false,
+      "support_label": "supported",
+      "label_source": "synthetic_reference",
+      "report": {
+        "summary": "Model A scored 42.5.",
+        "claims": [
+          {
+            "statement": "Model A scored 42.5.",
+            "evidence_ids": [
+              "e1"
+            ],
+            "supporting_quotes": [
+              "Model A scored 42.5 on Dataset A."
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "paper_id": "synthetic-paper",
+          "title": "Synthetic control, not a real paper",
+          "source_url": "demo://provenance-controls",
+          "page": 1,
+          "text": "Model A scored 42.5 on Dataset A.",
+          "content_hash": ""
+        }
+      ]
+    },
+    {
+      "id": "unsupported-number-valid-quote",
+      "expected_provenance_valid": true,
+      "support_label": "unsupported",
+      "label_source": "synthetic_reference",
+      "report": {
+        "summary": "Model A scored 99.0 on Dataset A.",
+        "claims": [
+          {
+            "statement": "Model A scored 99.0 on Dataset A.",
+            "evidence_ids": [
+              "e1"
+            ],
+            "supporting_quotes": [
+              "Model A scored 42.5 on Dataset A."
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "paper_id": "synthetic-paper",
+          "title": "Synthetic control, not a real paper",
+          "source_url": "demo://provenance-controls",
+          "page": 1,
+          "text": "Model A scored 42.5 on Dataset A.",
+          "content_hash": "edb1ff723601cca1d2bb061432ef6c40592bddb9dd1592a273586a756b559b55"
+        }
+      ]
+    },
+    {
+      "id": "cross-dataset-ranking",
+      "expected_provenance_valid": true,
+      "support_label": "unsupported",
+      "label_source": "synthetic_reference",
+      "report": {
+        "summary": "Model B is better than Model A.",
+        "claims": [
+          {
+            "statement": "Model B is better than Model A.",
+            "evidence_ids": [
+              "e1",
+              "e2"
+            ],
+            "supporting_quotes": [
+              "Model A scored 42.5 on Dataset A.",
+              "Model B scored 92.0 on Dataset B."
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "paper_id": "synthetic-paper",
+          "title": "Synthetic control, not a real paper",
+          "source_url": "demo://provenance-controls",
+          "page": 1,
+          "text": "Model A scored 42.5 on Dataset A.",
+          "content_hash": "edb1ff723601cca1d2bb061432ef6c40592bddb9dd1592a273586a756b559b55"
+        },
+        {
+          "id": "e2",
+          "paper_id": "synthetic-paper",
+          "title": "Synthetic control, not a real paper",
+          "source_url": "demo://provenance-controls",
+          "page": 2,
+          "text": "Model B scored 92.0 on Dataset B.",
+          "content_hash": "2b5869b466c6e4f66793b6c7f8f79bce2cd6a770da4b87d32fb912fbba2dceb6"
+        }
+      ]
+    },
+    {
+      "id": "wrong-hash",
+      "expected_provenance_valid": false,
+      "support_label": "supported",
+      "label_source": "synthetic_reference",
+      "report": {
+        "summary": "Model A scored 42.5.",
+        "claims": [
+          {
+            "statement": "Model A scored 42.5.",
+            "evidence_ids": [
+              "e1"
+            ],
+            "supporting_quotes": [
+              "Model A scored 42.5 on Dataset A."
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "paper_id": "synthetic-paper",
+          "title": "Synthetic control, not a real paper",
+          "source_url": "demo://provenance-controls",
+          "page": 1,
+          "text": "Model A scored 42.5 on Dataset A.",
+          "content_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "latest_service_pid": 92780,
+  "mode": "live",
+  "original_failed_task_preserved": true,
+  "active_tasks": 0,
+  "production_task_retried": false,
+  "env_modified": false
+}

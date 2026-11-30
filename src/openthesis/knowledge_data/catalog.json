@@ -1,0 +1,730 @@
+{
+  "schema_version": 1,
+  "name": "OpenThesis 学术方法知识库",
+  "version_date": "2026-11-29",
+  "scope": "method_guidance_not_paper_evidence",
+  "sources": [
+    {
+      "id": "qasper",
+      "title": "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers",
+      "url": "https://arxiv.org/abs/2105.03011",
+      "kind": "benchmark",
+      "version": "2021 preprint",
+      "retrieved_at": "2026-11-29",
+      "content_sha256": null,
+      "license_url": "https://huggingface.co/datasets/allenai/qasper#licensing-information",
+      "rights_note": "dataset: CC-BY-4.0; independently obtained paper PDFs require separate verification",
+      "verified_by": "ai_primary_source_review",
+      "verification_scope": "metadata, abstract and author materials; not complete PDF review"
+    },
+    {
+      "id": "scifact",
+      "title": "Fact or Fiction: Verifying Scientific Claims",
+      "url": "https://aclanthology.org/2020.emnlp-main.609/",
+      "kind": "benchmark",
+      "version": "2020 publication",
+      "retrieved_at": "2026-11-29",
+      "content_sha256": null,
+      "license_url": "https://raw.githubusercontent.com/allenai/scifact/master/LICENSE.md",
+      "rights_note": "current upstream separates claims CC-BY-4.0 / corpus ODC-By-1.0 / code Apache-2.0; older releases/cards differ",
+      "verified_by": "ai_primary_source_review",
+      "verification_scope": "metadata, abstract and author materials; not complete PDF review"
+    },
+    {
+      "id": "scicite",
+      "title": "Structural Scaffolds for Citation Intent Classification in Scientific Publications",
+      "url": "https://arxiv.org/abs/1904.01608",
+      "kind": "benchmark",
+      "version": "2019 preprint",
+      "retrieved_at": "2026-11-29",
+      "content_sha256": null,
+      "license_url": "https://huggingface.co/datasets/allenai/scicite",
+      "rights_note": "data license unknown; repository code license is not blanket text permission",
+      "verified_by": "ai_primary_source_review",
+      "verification_scope": "metadata, abstract and author materials; not complete PDF review"
+    },
+    {
+      "id": "alce",
+      "title": "Enabling Large Language Models to Generate Text with Citations",
+      "url": "https://arxiv.org/abs/2305.14627",
+      "kind": "benchmark",
+      "version": "2023 v2",
+      "retrieved_at": "2026-11-29",
+      "content_sha256": null,
+      "license_url": "https://github.com/princeton-nlp/ALCE",
+      "rights_note": "repository MIT; upstream datasets and text require asset-specific checks",
+      "verified_by": "ai_primary_source_review",
+      "verification_scope": "metadata, abstract and author materials; not complete PDF review"
+    },
+    {
+      "id": "sciriff",
+      "title": "SciRIFF: A Resource to Enhance Language Model Instruction-Following over Scientific Literature",
+      "url": "https://arxiv.org/abs/2406.07835",
+      "kind": "dataset",
+      "version": "2024 preprint; version must be pinned before ingestion",
+      "retrieved_at": "2026-11-29",
+      "content_sha256": null,
+      "license_url": "https://huggingface.co/datasets/allenai/SciRIFF",
+      "rights_note": "ODC-By collection; preserve each upstream task license and split",
+      "verified_by": "ai_primary_source_review",
+      "verification_scope": "metadata, abstract and author materials; not complete PDF review"
+    },
+    {
+      "id": "s2orc",
+      "title": "S2ORC: The Semantic Scholar Open Research Corpus",
+      "url": "https://aclanthology.org/2020.acl-main.447/",
+      "kind": "dataset",
+      "version": "2020 publication; API release must be pinned",
+      "retrieved_at": "2026-11-29",
+      "content_sha256": null,
+      "license_url": "https://github.com/allenai/s2orc#license",
+      "rights_note": "current API ODC-By-1.0; original release noncommercial; underlying text separately scoped",
+      "verified_by": "ai_primary_source_review",
+      "verification_scope": "metadata, abstract and author materials; not complete PDF review"
+    },
+    {
+      "id": "lora",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "kind": "guidance_source",
+      "version": "2021 preprint",
+      "retrieved_at": "2026-11-29",
+      "content_sha256": null,
+      "license_url": "https://github.com/microsoft/LoRA",
+      "rights_note": "code MIT; base model, data and paper permissions separate",
+      "verified_by": "ai_primary_source_review",
+      "verification_scope": "metadata, abstract and author materials; not complete PDF review"
+    },
+    {
+      "id": "qlora",
+      "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+      "url": "https://arxiv.org/abs/2305.14314",
+      "kind": "guidance_source",
+      "version": "2023 preprint",
+      "retrieved_at": "2026-11-29",
+      "content_sha256": null,
+      "license_url": "https://github.com/artidoro/qlora",
+      "rights_note": "code MIT; base model and training data permissions separate",
+      "verified_by": "ai_primary_source_review",
+      "verification_scope": "metadata, abstract and author materials; not complete PDF review"
+    },
+    {
+      "id": "rag",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "kind": "guidance_source",
+      "version": "2020 preprint",
+      "retrieved_at": "2026-11-29",
+      "content_sha256": null,
+      "license_url": "https://arxiv.org/abs/2005.11401",
+      "rights_note": "asset license not frozen; original method notes and links only",
+      "verified_by": "ai_primary_source_review",
+      "verification_scope": "metadata, abstract and author materials; not complete PDF review"
+    },
+    {
+      "id": "self-rag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "url": "https://arxiv.org/abs/2310.11511",
+      "kind": "guidance_source",
+      "version": "2023 preprint",
+      "retrieved_at": "2026-11-29",
+      "content_sha256": null,
+      "license_url": "https://arxiv.org/abs/2310.11511",
+      "rights_note": "asset license not frozen; original method notes and links only",
+      "verified_by": "ai_primary_source_review",
+      "verification_scope": "metadata, abstract and author materials; not complete PDF review"
+    },
+    {
+      "id": "scitldr",
+      "title": "TLDR: Extreme Summarization of Scientific Documents",
+      "url": "https://aclanthology.org/2020.findings-emnlp.428/",
+      "kind": "benchmark",
+      "version": "2020 publication",
+      "retrieved_at": "2026-11-29",
+      "content_sha256": null,
+      "license_url": "https://huggingface.co/datasets/allenai/scitldr",
+      "rights_note": "dataset card Apache-2.0; independently obtained full text separately scoped",
+      "verified_by": "ai_primary_source_review",
+      "verification_scope": "metadata, abstract and author materials; not complete PDF review"
+    }
+  ],
+  "units": [
+    {
+      "id": "core-contribution",
+      "title": "识别论文核心论点与贡献",
+      "tags": [
+        "贡献",
+        "核心论点",
+        "一句话",
+        "研究问题",
+        "novelty",
+        "contribution"
+      ],
+      "keywords": [
+        "贡献",
+        "核心论点",
+        "一句话",
+        "研究问题",
+        "novelty",
+        "contribution",
+        "central",
+        "claim",
+        "main",
+        "finding"
+      ],
+      "source_ids": [
+        "scitldr",
+        "qasper"
+      ],
+      "content": "适用：首次接触论文，需要快速知道作者究竟提出和证明了什么。\n步骤：先记录研究对象、现有问题与本文新增内容，再读取方法、主要结果和局限。用“针对什么问题，提出什么方法，在什么条件下得到什么发现”组织贡献。把方法创新、数据资源和经验观察分别列出，避免把作者的宣传词直接当成结论。\n证据要求：每项贡献都关联已读取的原文；性能贡献还需实验表、指标和比较条件。摘要可用于候选筛选，摘要未提供的细节保持未知。\n输出：一句话贡献、研究问题、关键结果、支持位置和限制。若只能读到摘要，明确写成摘要层面的作者陈述。\n边界：短摘要帮助定位重点，不证明研究可靠性或跨领域有效性。本单元是依据来源任务设计的工程阅读方法，不能作为目标论文结果的证据。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "paper-reading",
+      "title": "按结构阅读论文与附录",
+      "tags": [
+        "论文结构",
+        "速读",
+        "精读",
+        "附录",
+        "section",
+        "introduction"
+      ],
+      "keywords": [
+        "论文结构",
+        "速读",
+        "精读",
+        "附录",
+        "section",
+        "introduction",
+        "method",
+        "results",
+        "appendix",
+        "full",
+        "paper",
+        "reading"
+      ],
+      "source_ids": [
+        "qasper",
+        "s2orc"
+      ],
+      "content": "适用：需要在有限阅读预算内覆盖论文的必要部分。\n步骤：浏览标题、摘要和章节目录，定位研究问题；读取方法和假设；围绕关键结果检查表格、实验设置与附录；最后核对局限和相关工作。对每个用户子问题记录已读章节和未读部分，按问题选择下一段，而不是连续把整篇全文塞入对话。\n证据要求：保存论文版本、PDF文件哈希、PDF页序号、章节和原文片段。印刷页码与PDF页序号可能不同，无法确认时分别标记。\n输出：问题到章节的导航表、已读证据和缺口；图表引用应能回到原页。附录中的重要设置要与正文结果一并读取。\n边界：解析器产生的章节与图表结构需要抽查。扫描件、公式或跨页表格不可靠时标记待复核，保留原PDF入口。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "atomic-claims",
+      "title": "把复合结论拆成可核查主张",
+      "tags": [
+        "原子主张",
+        "复合结论",
+        "拆解",
+        "claim",
+        "decomposition",
+        "atomic"
+      ],
+      "keywords": [
+        "原子主张",
+        "复合结论",
+        "拆解",
+        "claim",
+        "decomposition",
+        "atomic",
+        "statement",
+        "hypothesis",
+        "synthesis"
+      ],
+      "source_ids": [
+        "scifact",
+        "alce"
+      ],
+      "content": "适用：一句话包含多项结果、机制解释或推广结论，无法确定同一证据是否都支持。\n步骤：将“性能提升、成本下降并适用于所有领域”拆成独立主张；每条说明研究对象、干预或方法、结果与范围。区分作者实验报告、作者推测、系统跨文综合和用户假设，分别登记。\n证据要求：每个原子主张单独绑定原文。证据只提到一个数据集时，主张范围也限于该设置；观察到关联不能自动改写为因果。机制说明需要作者明确分析或对应实验。\n输出：主张列表、陈述类型、支持证据、适用条件和未证实部分。对同一片段支持的重复主张去重。\n边界：分解与引用字符串校验不能代替语义审核。模型提出的主张关系先记为待核查，不能凭结构正确就标成人工确认。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "evidence-relations",
+      "title": "判断支持、反驳与证据不足",
+      "tags": [
+        "证据",
+        "支持",
+        "反驳",
+        "蕴含",
+        "不足",
+        "entailment"
+      ],
+      "keywords": [
+        "证据",
+        "支持",
+        "反驳",
+        "蕴含",
+        "不足",
+        "entailment",
+        "supports",
+        "refutes",
+        "insufficient",
+        "contradiction",
+        "fact",
+        "verification"
+      ],
+      "source_ids": [
+        "scifact",
+        "alce"
+      ],
+      "content": "适用：找到相关片段后，判断它与目标主张的实际关系。\n步骤：先固定原子主张，再检查证据中的对象、条件、数值方向与范围是否一致。证据在对应条件下推出该主张才标记支持；明确给出相反发现才标记反驳；只有同主题词、没有必要信息或条件不符，标记证据不足。\n证据要求：读取前后文与必要的表格脚注，保留精确摘录与版本位置。缺少证据不是证明主张为假；未搜索到反证也不是证明主张正确。\n输出：主张、关系、原文、定位、推理理由和缺失条件；说明该判断由模型提出还是已人工审核。\n边界：检索相关度、被引次数和重排分数都不是支持概率。字符串确实出现在原文，只能证明引用来源关系，不能证明引文支持生成的结论。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "argument-chain",
+      "title": "组织论点到证据的完整链条",
+      "tags": [
+        "证据链",
+        "论证",
+        "反证",
+        "前提",
+        "推断",
+        "argument"
+      ],
+      "keywords": [
+        "证据链",
+        "论证",
+        "反证",
+        "前提",
+        "推断",
+        "argument",
+        "map",
+        "warrant",
+        "qualifier",
+        "counterevidence",
+        "provenance",
+        "chain"
+      ],
+      "source_ids": [
+        "qasper",
+        "scifact",
+        "scicite"
+      ],
+      "content": "适用：用户想追踪作者从数据走向结论的路径。\n步骤：从主要主张向下列出必要前提、实验观察和原文位置，标明哪些步骤是作者解释，哪些是系统综合。把限定条件放在对应边上，并单列反证、替代解释和仍缺失的连接。引用关系只表示提及来源，不能自动当成支持关系。\n证据要求：跨章节组合时分别保留每段的出处；多跳推断需要每一跳都有明确依据。引用外部研究的结果时，优先读取该研究原文，暂未获得时明确为转述。\n输出：主张→观察→原文的可点击关系，以及条件、推理来源和待核查节点。\n边界：图画得完整不等于逻辑成立。不要用模型补写未出现的机制或中间步骤；在链条缺口处保留未知，而不是用流畅叙述掩盖。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "method-conditions",
+      "title": "提取方法、数据与实验条件",
+      "tags": [
+        "方法",
+        "条件",
+        "假设",
+        "实验设置",
+        "dataset",
+        "split"
+      ],
+      "keywords": [
+        "方法",
+        "条件",
+        "假设",
+        "实验设置",
+        "dataset",
+        "split",
+        "metric",
+        "baseline",
+        "training",
+        "inference",
+        "configuration"
+      ],
+      "source_ids": [
+        "qasper",
+        "sciriff"
+      ],
+      "content": "适用：解释论文方法，或为结果比较、复现和训练准备结构化信息。\n步骤：分别记录任务定义、输入输出、模型与版本、数据来源、训练/验证/测试划分、预处理、基线、指标方向、训练与推理条件。先提取原文明确给出的值；未给出的字段写未知，并记录需要查阅的附录或代码位置。\n证据要求：每组设置绑定对应章节或表格，避免把另一实验、消融或附录配置合并到主实验。作者代码和正文冲突时同时记录版本和差异，等待核实。\n输出：方法摘要及带来源的条件表；区分已提取事实、复现假设和缺失项。\n边界：同一模型名称可能对应不同checkpoint、prompt或资源预算。数据集名称一致也不能证明划分、过滤或评价协议相同。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "numeric-tables",
+      "title": "阅读实验表格、数值和单位",
+      "tags": [
+        "表格",
+        "数值",
+        "单位",
+        "百分点",
+        "脚注",
+        "table"
+      ],
+      "keywords": [
+        "表格",
+        "数值",
+        "单位",
+        "百分点",
+        "脚注",
+        "table",
+        "numeric",
+        "units",
+        "percentage",
+        "points",
+        "confidence",
+        "interval"
+      ],
+      "source_ids": [
+        "qasper",
+        "sciriff"
+      ],
+      "content": "适用：回答提升多少、哪个设置更好或结果是否稳定。\n步骤：一起读取表题、行列名、单位、指标方向和脚注；确认主结果、消融和不同数据集没有错位。区分绝对差、相对变化与百分点；推导数值时展示计算依据，并把作者原始数字与系统计算分开。\n证据要求：保留包含数值及其条件的完整片段和原页位置。检查多次运行、误差条、样本量与作者给出的不确定性；没有统计信息时如实说明，不能凭小差异声称显著。\n输出：方法、设置、原始值、单位、比较基线、推导过程与限制。\n边界：PDF抽取可能打乱列顺序，跨页表格可能缺表头。无法可靠对应时回看原PDF，标记待人工核对，不能猜测缺失数值、符号或公式。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "experiment-comparison",
+      "title": "判断跨论文实验是否可比",
+      "tags": [
+        "实验比较",
+        "可比性",
+        "数据集",
+        "划分",
+        "指标",
+        "基线"
+      ],
+      "keywords": [
+        "实验比较",
+        "可比性",
+        "数据集",
+        "划分",
+        "指标",
+        "基线",
+        "dataset",
+        "split",
+        "metric",
+        "baseline",
+        "comparability",
+        "fair",
+        "comparison"
+      ],
+      "source_ids": [
+        "qasper",
+        "sciriff"
+      ],
+      "content": "适用：对多篇论文的方法优劣进行比较或排名。\n步骤：先对齐任务、数据集与版本、测试划分、指标定义及方向、基线、模型规模、训练数据、提示词和推理预算。为每个比较维度标记一致、不同或未知；必要时回读原文的设置与附录。\n证据要求：两篇论文各自的结果与条件分别引用。相同指标名称不代表相同评价协议；不同测试集上的分数不能直接相减生成统一排名。报告资源效率也需相同硬件或清楚说明差异。\n输出：条件对齐表、可以比较的结果、无法比较的原因以及需要补做的共同实验。\n边界：当关键条件不同或未知时，给出分条件观察，不下总体优劣结论。作者自己的比较结论仍应核对基线是否在相同设置下评测。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "counterevidence",
+      "title": "识别局限、失败案例与反面证据",
+      "tags": [
+        "局限",
+        "失败案例",
+        "反证",
+        "消融",
+        "外部有效性",
+        "limitations"
+      ],
+      "keywords": [
+        "局限",
+        "失败案例",
+        "反证",
+        "消融",
+        "外部有效性",
+        "limitations",
+        "failure",
+        "cases",
+        "ablation",
+        "counterevidence",
+        "robustness"
+      ],
+      "source_ids": [
+        "qasper",
+        "scifact"
+      ],
+      "content": "适用：判断主要结论的边界，以及是否存在被摘要省略的失败情况。\n步骤：读取limitations、消融、鲁棒性实验、分组结果和附录；检查哪些场景性能下降，哪些方法组件没有贡献，作者是否讨论替代解释。区分作者明确承认的限制和系统根据已读证据提出的疑问。\n证据要求：反驳或限制需要对应原文；“本文未讨论”与“现实中不存在”分别表达。消融变化能说明特定设置中的组件作用，不能自动证明一般机制。\n输出：限制、证据位置、受影响主张、可推广范围和下一步验证问题。\n边界：仅观察到平均性能可能掩盖少数群体失败。若未读到足够的分组信息，说明覆盖缺口，不编造负例或把没有报告的结果解释为负结果。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "citation-provenance",
+      "title": "保留引用、原文位置与版本",
+      "tags": [
+        "引用",
+        "页码",
+        "摘录",
+        "哈希",
+        "DOI",
+        "版本"
+      ],
+      "keywords": [
+        "引用",
+        "页码",
+        "摘录",
+        "哈希",
+        "DOI",
+        "版本",
+        "citation",
+        "exact",
+        "quote",
+        "PDF",
+        "page",
+        "version",
+        "source",
+        "integrity"
+      ],
+      "source_ids": [
+        "alce",
+        "s2orc"
+      ],
+      "content": "适用：把报告中的每个事实连接到可重现的原文。\n步骤：记录canonical论文标识、具体版本、原PDF哈希、PDF页序号、章节和精确摘录。多条引文分别绑定各自主张，网页来源明确标为网页，不伪装成论文页。引用另一篇论文时记录引用用途：背景、方法采用或结果比较。\n证据要求：摘录必须存在于冻结原文；清洗或排版导致文本变化时保留映射。相同句子重复出现且位置不确定时，不猜测唯一页码。\n输出：主张到证据的映射、原文引用、位置和版本，以及单列的语义审核状态。\n边界：引用完整性、定位正确性、引文是否支持结论、结论是否真实是不同问题。通过哈希和字符串检查不能自动标成“学术结论已验证”。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "grounded-qa",
+      "title": "进行有证据的学术问答与拒答",
+      "tags": [
+        "问答",
+        "无答案",
+        "拒答",
+        "证据不足",
+        "unanswerable",
+        "grounded"
+      ],
+      "keywords": [
+        "问答",
+        "无答案",
+        "拒答",
+        "证据不足",
+        "unanswerable",
+        "grounded",
+        "question",
+        "answering",
+        "abstention",
+        "answer",
+        "coverage"
+      ],
+      "source_ids": [
+        "qasper",
+        "alce"
+      ],
+      "content": "适用：用户问方法细节、关键发现或论文没有回答的问题。\n步骤：将问题拆成可回答子项，定位相关章节，读取满足问题所需的完整证据。能够回答的部分分别给出结论和出处；只有部分信息时明确部分回答；论文未提供必要信息时说明缺口及可补查位置。\n证据要求：作者报告与系统推断分开，保留必要条件。对错误前提先指出与原文的冲突，再回答合理部分；不要为了给出完整答案而补写未报告的数据或实验。\n输出：直接回答、支持片段、适用条件、未回答部分。拒答应具体说明缺少什么资料，而不是笼统声称自己无法处理。\n边界：相关片段存在不代表问题可回答。方法手册能够指导回答流程，但不能代替目标论文原文；正式测试的标准答案不进入检索库。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "bilingual-retrieval",
+      "title": "中英文术语、缩写与查询扩展",
+      "tags": [
+        "中英文",
+        "跨语言",
+        "检索",
+        "缩写",
+        "术语",
+        "DOI"
+      ],
+      "keywords": [
+        "中英文",
+        "跨语言",
+        "检索",
+        "缩写",
+        "术语",
+        "DOI",
+        "bilingual",
+        "multilingual",
+        "acronym",
+        "query",
+        "expansion",
+        "recall"
+      ],
+      "source_ids": [
+        "rag",
+        "qasper"
+      ],
+      "content": "适用：中文问题检索英文论文，或术语存在缩写和多种写法。\n步骤：保留原问题，将关键概念、英文全称、缩写、模型名和必要约束分别列出。用中英文短查询获取候选，核对标题和摘要，再按子问题进入全文。对DOI、论文ID和模型标识优先保留精确字符。\n证据要求：扩展词只用于寻找资料，不构成论文事实。缩写有歧义时根据作者定义和上下文消歧；不能把另一领域的同名概念直接合并。涉及用户私密内容的查询遵守实际外发授权。\n输出：原问题、采用的术语/别名、候选来源和仍未命中的概念。\n边界：字符检索是轻量基线，多语言语义模型也需要实际验证。分别测同义问法、中英互查和数值检索；不能用一个关键词命中宣称解决了跨语言召回。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "scientific-synthesis",
+      "title": "跨论文综合与忠实摘要",
+      "tags": [
+        "综述",
+        "综合",
+        "摘要",
+        "冲突",
+        "观点",
+        "synthesis"
+      ],
+      "keywords": [
+        "综述",
+        "综合",
+        "摘要",
+        "冲突",
+        "观点",
+        "synthesis",
+        "survey",
+        "summary",
+        "attribution",
+        "disagreement"
+      ],
+      "source_ids": [
+        "scitldr",
+        "alce",
+        "scicite"
+      ],
+      "content": "适用：将多篇论文组织成围绕研究问题的简洁回答。\n步骤：先按问题、方法、条件和发现建立对照，再合并重复且可对应的结论。把共同发现、互相冲突的结果和未解决问题分别写出；标明每种观点来自哪些论文。摘要先选择已核查主张，再压缩表达，不增加新的事实或扩大范围。\n证据要求：综合判断需要覆盖参与该判断的各方原文。引用用途与支持关系分别检查；多数论文提及一个观点不自动等于已经证实。\n输出：一句话要点、若干带证据主张、条件与分歧、覆盖缺口和后续问题。\n边界：单篇论文或仅摘要的材料不足以代表整个领域。保持作者观察、系统综合与假设的标记，不用确定性语气掩盖有限覆盖。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "research-stopping",
+      "title": "在资料不足与预算约束下结束研究",
+      "tags": [
+        "停止条件",
+        "补检索",
+        "预算",
+        "覆盖",
+        "缺口",
+        "stopping"
+      ],
+      "keywords": [
+        "停止条件",
+        "补检索",
+        "预算",
+        "覆盖",
+        "缺口",
+        "stopping",
+        "retrieval",
+        "budget",
+        "coverage",
+        "information",
+        "gap"
+      ],
+      "source_ids": [
+        "rag",
+        "self-rag"
+      ],
+      "content": "适用：决定继续查证、换检索方向或结束本轮报告。\n步骤：记录主要子问题和已有支持，寻找缺失证据或相互冲突的条件；还有预算且新查询可能补足关键缺口时继续。连续查询只得到重复资料时调整关键词或明确当前覆盖上限。预算耗尽时保存已有结果和未解决问题。\n证据要求：不能以检索次数或引用数量作为充分性证明；也不能因为已生成流畅答案就停止核查。优先阅读用户指定论文和对核心结论必要的片段。\n输出：已覆盖问题、关键未覆盖项、结束原因以及可继续的具体检索方向。\n边界：在提示词中加入反思流程不等于复现Self-RAG的训练机制。停止与覆盖判断属于待评测的系统行为；资料不足时保留有限覆盖，不虚构完整研究结论。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "academic-sft",
+      "title": "为学术任务构造监督微调样本",
+      "tags": [
+        "学术",
+        "微调",
+        "SFT",
+        "指令",
+        "数据",
+        "候选"
+      ],
+      "keywords": [
+        "学术",
+        "微调",
+        "SFT",
+        "指令",
+        "数据",
+        "候选",
+        "人工审核",
+        "instruction",
+        "tuning",
+        "scientific",
+        "task",
+        "fine",
+        "tuning"
+      ],
+      "source_ids": [
+        "sciriff",
+        "qasper",
+        "scifact"
+      ],
+      "content": "适用：将真实论文研究过程转为可追溯的学术训练候选。\n步骤：从已保存的报告和原文提取任务候选，覆盖核心论点抽取、证据定位、支持/反驳/不足分类、条件抽取、可比性判断和有证据问答。每条保留任务说明、输入、目标、原始样本ID、论文版本、证据与生成方式。自动产物保持candidate状态。\n证据要求：目标答案逐项核对原文、条件与关系；人工审核需真实审核者和记录。引用存在或JSON合法不足以成为训练真值。负例与拒答也要核查其理由。\n输出：中立候选记录、审核意见、修订与排除原因；训练格式在基座和chat template确定后转换。\n边界：知识库检索不会改变模型权重。SFT候选不是已经完成训练；正式评测答案隔离，不能自动把用户资料或未审核报告加入训练集。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "dataset-governance",
+      "title": "训练数据的来源、权利与论文族划分",
+      "tags": [
+        "数据治理",
+        "许可",
+        "权利",
+        "训练",
+        "再分发",
+        "泄漏"
+      ],
+      "keywords": [
+        "数据治理",
+        "许可",
+        "权利",
+        "训练",
+        "再分发",
+        "泄漏",
+        "去重",
+        "train",
+        "dev",
+        "test",
+        "license",
+        "leakage",
+        "paper",
+        "family",
+        "split"
+      ],
+      "source_ids": [
+        "sciriff",
+        "s2orc",
+        "scifact"
+      ],
+      "content": "适用：准备可审核、可删除、避免测试泄漏的数据版本。\n步骤：按canonical DOI/arXiv标识和版本族分组，跨来源检查同论文的摘要、段落、问答、翻译和生成样本。按论文族划分训练、开发和测试，并保留原始任务split。冻结数据文件、哈希、来源版本、许可声明和审核记录。\n证据要求：代码、标注、摘要、全文与模型权重可能有不同许可；公开可访问不能自动视为训练或再分发许可。分别记录训练用途与再分发状态，未知则保持unknown，避免用当前主分支声明覆盖旧数据包。\n输出：来源清单、分组映射、审核/权利状态、撤回与版本记录。用户资料的候选快照仍应跟随同意范围和删除要求。\n边界：样本量不是质量保证，自动去重也可能漏掉同论文变体。正式评测标签不进入检索或训练，开卷评测只开放其允许的论文原文。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "evaluation-protocol",
+      "title": "分别评测检索、引用、语义与用户效率",
+      "tags": [
+        "评测",
+        "指标",
+        "Recall",
+        "MRR",
+        "准确率",
+        "引用完整性"
+      ],
+      "keywords": [
+        "评测",
+        "指标",
+        "Recall",
+        "MRR",
+        "准确率",
+        "引用完整性",
+        "无依据",
+        "理解时间",
+        "latency",
+        "cost",
+        "evaluation",
+        "ablation"
+      ],
+      "source_ids": [
+        "alce",
+        "qasper",
+        "sciriff"
+      ],
+      "content": "适用：判断知识库或模型变化是否真正改善学术任务。\n步骤：冻结代表性论文、问题、参考证据、无答案和条件不可比样例；记录真实标注来源。检索层测召回与排序；引用层测定位和覆盖；语义层测主张是否受支持；用户层测是否更快正确定位核心贡献与证据。不同层的分数分别报告。\n证据要求：在同一语料、预算、提示词和模型设置下做指导知识开关对照。记录额外检索调用、尾延迟、tokens、成本和任务完成率。微调比较要固定基座与检索，防止把检索变化误当训练收益。\n输出：配置版本、样本数、标注分歧、指标分布、失败例和适用范围。\n边界：合成或作者编写的控制集只能诊断固定行为，不代表真实用户准确率。通过机械引用检查不等于语义正确，试点小样本也不能证明跨学科普遍提升。",
+      "review_status": "source_checked_ai_not_human"
+    },
+    {
+      "id": "efficient-adaptation",
+      "title": "选择LoRA或QLoRA并验证资源收益",
+      "tags": [
+        "LoRA",
+        "QLoRA",
+        "低秩",
+        "量化",
+        "开放权重",
+        "基座"
+      ],
+      "keywords": [
+        "LoRA",
+        "QLoRA",
+        "低秩",
+        "量化",
+        "开放权重",
+        "基座",
+        "显存",
+        "吞吐",
+        "adapter",
+        "quantization",
+        "memory",
+        "throughput"
+      ],
+      "source_ids": [
+        "lora",
+        "qlora"
+      ],
+      "content": "适用：已有审核数据与明确学术任务，准备评估参数高效微调。\n方法背景：LoRA通过低秩适配参数更新任务行为；QLoRA结合冻结量化基座和适配器训练以降低资源需求。具体支持的模块、量化实现与训练硬件需要对目标模型验证。\n步骤：先冻结基座revision、许可、tokenizer和chat template，再确定上下文长度、样本格式、数据split与资源预算。先测base加相同检索和提示词，再测adapter加同样检索；对审核者隐藏模型身份。\n证据要求：训练结果记录配置、checkpoint、种子、实际显存/吞吐/延迟以及学术质量与拒答变化。不能把其他硬件、模型或论文报告的资源数字当作本项目测量。\n边界：远程对话API key不提供本地可训练权重。训练无法自动保证事实和引用可靠；当检索与提示词已满足目标或适配器降低可靠性时，保留原有服务。",
+      "review_status": "source_checked_ai_not_human"
+    }
+  ]
+}

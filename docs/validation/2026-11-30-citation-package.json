@@ -1,0 +1,7 @@
+{
+  "scope": "installed_wheel_outside_repository",
+  "paired_citation_materialization": true,
+  "public_report_round_trip": true,
+  "source_span_preserved": true,
+  "module_path": "/private/tmp/openthesis-citation-installed/openthesis/research/reporting.py"
+}

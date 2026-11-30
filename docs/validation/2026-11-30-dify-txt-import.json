@@ -1,0 +1,128 @@
+{
+  "scope": "local_plain_text_import_checks_not_cloud_end_to_end",
+  "markdown_source": "docs/knowledge-base/OpenThesis-学术方法知识库.md",
+  "txt_artifact": "docs/knowledge-base/OpenThesis-学术方法知识库-Dify导入.txt",
+  "byte_identical": true,
+  "sha256": "aae20adf5796ae27cb705767571580a96cde4e529b3f858510c6d4972e8c2720",
+  "markdown_headings": 37,
+  "delimiter_count": 17,
+  "local_delimiter_chunk_count": 18,
+  "max_chunk_characters": 928,
+  "recommended_cloud_overlap_characters": 50,
+  "cloud_uploaded_or_reindexed": false,
+  "checks": [
+    {
+      "knowledge_id": "core-contribution",
+      "characters": 909,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "paper-reading",
+      "characters": 764,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "atomic-claims",
+      "characters": 747,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "evidence-relations",
+      "characters": 733,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "argument-chain",
+      "characters": 865,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "method-conditions",
+      "characters": 795,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "numeric-tables",
+      "characters": 774,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "experiment-comparison",
+      "characters": 781,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "counterevidence",
+      "characters": 756,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "citation-provenance",
+      "characters": 727,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "grounded-qa",
+      "characters": 772,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "bilingual-retrieval",
+      "characters": 764,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "scientific-synthesis",
+      "characters": 850,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "research-stopping",
+      "characters": 764,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "academic-sft",
+      "characters": 910,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "dataset-governance",
+      "characters": 918,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "evaluation-protocol",
+      "characters": 928,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    },
+    {
+      "knowledge_id": "efficient-adaptation",
+      "characters": 800,
+      "original_unit_and_sources_retained": true,
+      "agent_mapping_verified": true
+    }
+  ],
+  "upstream_sources": [
+    "https://github.com/langgenius/dify/blob/main/api/core/rag/extractor/markdown_extractor.py",
+    "https://github.com/langgenius/dify/blob/main/api/core/rag/extractor/text_extractor.py",
+    "https://github.com/langgenius/dify/blob/main/api/core/rag/extractor/extract_processor.py"
+  ]
+}
