@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "model": "scripted_fixture",
+  "running_status_observed": true,
+  "incremental_draft_observed": true,
+  "verified_report_observed": true,
+  "pdf_download_link": true,
+  "evidence_directory_count": 33,
+  "whole_evidence_requests": [],
+  "page_errors": [],
+  "progressive_source_controls": true,
+  "source_citation_navigation": true,
+  "mobile_navigation_and_focus": true,
+  "mobile_no_overflow_at_320": true,
+  "attachment_removal": true,
+  "papers_grouped_by_source": true,
+  "preferences_crud": true
+}

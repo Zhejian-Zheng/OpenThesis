@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "suite": "synthetic-provenance-controls",
+  "scope": "provenance_regression",
+  "case_count": 7,
+  "expectations_met": 7,
+  "expectations_failed": 0,
+  "semantic_judge_used": false,
+  "provenance_valid_but_reference_unsupported": [
+    "unsupported-number-valid-quote",
+    "cross-dataset-ranking"
+  ],
+  "interpretation": "Passing provenance checks establishes IDs, quote matching and source integrity only. Support labels are supplied reference annotations. This command does not infer support or measure real-world research accuracy.",
+  "case_results": [
+    {
+      "id": "supported-source",
+      "provenance_valid": true,
+      "expected_provenance_valid": true,
+      "expectation_met": true,
+      "support_label": "supported",
+      "label_source": "synthetic_reference",
+      "errors": []
+    },
+    {
+      "id": "unknown-evidence",
+      "provenance_valid": false,
+      "expected_provenance_valid": false,
+      "expectation_met": true,
+      "support_label": "unreviewed",
+      "label_source": "synthetic_reference",
+      "errors": [
+        "Unknown evidence ID: missing"
+      ]
+    },
+    {
+      "id": "fabricated-quote",
+      "provenance_valid": false,
+      "expected_provenance_valid": false,
+      "expectation_met": true,
+      "support_label": "unsupported",
+      "label_source": "synthetic_reference",
+      "errors": [
+        "Supporting quote not found in original evidence: e1"
+      ]
+    },
+    {
+      "id": "missing-hash",
+      "provenance_valid": false,
+      "expected_provenance_valid": false,
+      "expectation_met": true,
+      "support_label": "supported",
+      "label_source": "synthetic_reference",
+      "errors": [
+        "Evidence content hash mismatch: e1"
+      ]
+    },
+    {
+      "id": "unsupported-number-valid-quote",
+      "provenance_valid": true,
+      "expected_provenance_valid": true,
+      "expectation_met": true,
+      "support_label": "unsupported",
+      "label_source": "synthetic_reference",
+      "errors": []
+    },
+    {
+      "id": "cross-dataset-ranking",
+      "provenance_valid": true,
+      "expected_provenance_valid": true,
+      "expectation_met": true,
+      "support_label": "unsupported",
+      "label_source": "synthetic_reference",
+      "errors": []
+    },
+    {
+      "id": "wrong-hash",
+      "provenance_valid": false,
+      "expected_provenance_valid": false,
+      "expectation_met": true,
+      "support_label": "supported",
+      "label_source": "synthetic_reference",
+      "errors": [
+        "Evidence content hash mismatch: e1"
+      ]
+    }
+  ]
+}

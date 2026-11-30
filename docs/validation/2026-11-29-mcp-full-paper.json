@@ -1,0 +1,176 @@
+{
+  "check": "research_mcp_live",
+  "checked_at": "2026-11-29T02:04:41.230244+00:00",
+  "model_called": false,
+  "status": "passed",
+  "checks": [
+    {
+      "tool": "openalex_search",
+      "status": "passed",
+      "works": [
+        {
+          "id": "https://openalex.org/W4304195432",
+          "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "doi": "https://doi.org/10.48550/arxiv.2210.03629",
+          "arxiv_id": "2210.03629"
+        },
+        {
+          "id": "https://openalex.org/W4389422760",
+          "title": "Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models",
+          "doi": "https://doi.org/10.48550/arxiv.2310.04406",
+          "arxiv_id": "2310.04406"
+        },
+        {
+          "id": "https://openalex.org/W4387322659",
+          "title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+          "doi": "https://doi.org/10.48550/arxiv.2310.01061",
+          "arxiv_id": "2310.01061"
+        },
+        {
+          "id": "https://openalex.org/W4414198296",
+          "title": "Retrieval Augmented Generation with Synergizing Reasoning and Acting Prompt Engineering for Indonesian Open-Domain Question Answering",
+          "doi": "https://doi.org/10.1109/icodsa67155.2025.11157319",
+          "arxiv_id": null
+        },
+        {
+          "id": "https://openalex.org/W4414889779",
+          "title": "Dyna-Think: Synergizing Reasoning, Acting, and World Model Simulation in AI Agents",
+          "doi": "https://doi.org/10.48550/arxiv.2506.00320",
+          "arxiv_id": "2506.00320"
+        }
+      ],
+      "seconds": 1.18
+    },
+    {
+      "tool": "docling_parse",
+      "status": "passed",
+      "source_url": "https://arxiv.org/pdf/2210.03629v3",
+      "pdf_sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+      "total_pdf_pages": 33,
+      "extracted_page_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "text_characters": 134325,
+      "tables": [
+        {
+          "page": 5,
+          "characters": 720
+        },
+        {
+          "page": 6,
+          "characters": 1183
+        },
+        {
+          "page": 8,
+          "characters": 1291
+        },
+        {
+          "page": 14,
+          "characters": 496
+        },
+        {
+          "page": 18,
+          "characters": 9287
+        },
+        {
+          "page": 19,
+          "characters": 1274
+        },
+        {
+          "page": 21,
+          "characters": 18379
+        },
+        {
+          "page": 27,
+          "characters": 2573
+        },
+        {
+          "page": 32,
+          "characters": 3869
+        },
+        {
+          "page": 32,
+          "characters": 2579
+        },
+        {
+          "page": 32,
+          "characters": 3371
+        },
+        {
+          "page": 33,
+          "characters": 2561
+        }
+      ],
+      "ocr_enabled": false,
+      "seconds": 26.16
+    },
+    {
+      "tool": "firecrawl_search",
+      "status": "passed",
+      "results": [
+        {
+          "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "url": "https://react-lm.github.io/",
+          "description": "ReAct format allows easy human inspection and behavior correction by changing a couple of model thoughts, an exciting novel approach to human alignment!"
+        },
+        {
+          "title": "ysymyth/ReAct: [ICLR 2023] ReAct: Synergizing Reasoning and Acting ...",
+          "url": "https://github.com/ysymyth/ReAct",
+          "description": "# ReAct Prompting\n## Citation\n```\n@inproceedings{yao2023react,\n  title = {{ReAct}: Synergizing Reasoning and Acting in Language Models},\n  author = {Yao, Shunyu and Zhao, Jeffrey and Yu, Dian and Du, Nan and Shafran, Izhak and Narasimhan, Karthik and Cao, Yuan},\n  booktitle = {International Conference on Learning Representations (ICLR) },\n  year = {2023},\n  html = {https://arxiv.org/abs/2210.03629},\n}\n```\n\n## Languages\n- [Python0.6%](https://github.com/ysymyth/ReAct/search?l=python)"
+        },
+        {
+          "title": "[2210.03629] ReAct",
+          "url": "https://arxiv.org/abs/2210.03629",
+          "description": "# Title:ReAct: Synergizing Reasoning and Acting in Language Models\n|  |  |\n|-|-|\n| Comments: | v3 is the ICLR camera ready version with some typos fixed. Project site with code: [this https URL](https://react-lm.github.io/) |\n|  | (or [arXiv:2210.03629v3](https://arxiv.org/abs/2210.03629v3) [cs.CL] for this version) |"
+        }
+      ],
+      "seconds": 2.41
+    },
+    {
+      "tool": "firecrawl_scrape",
+      "status": "passed",
+      "source_url": "https://react-lm.github.io/",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "characters": 4395,
+      "content_sha256": "97fa6ee9562e68fa31a25b1c2396bd760aaac859476975c0470dbf4074230eae",
+      "truncated": false,
+      "seconds": 1.18
+    }
+  ],
+  "limitations": [
+    "Single-paper/tool smoke check, not a model research-quality benchmark.",
+    "OCR disabled unless explicitly configured; table numbers need visual verification."
+  ]
+}

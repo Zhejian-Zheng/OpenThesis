@@ -1,0 +1,24 @@
+{
+  "scope": "real_model_guidance_ablation_smoke",
+  "model": "deepseek-flash",
+  "paper_id": "2210.03629v3",
+  "pdf_sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+  "parsed_pages": 33,
+  "semantic_quality_measured": false,
+  "human_reviewed": false,
+  "fresh_external_sources_used": false,
+  "variants": [
+    {
+      "guidance_enabled": false,
+      "status": "failed",
+      "error_type": "MaxTurnsExceeded",
+      "elapsed_seconds": 17.45
+    },
+    {
+      "guidance_enabled": true,
+      "status": "failed",
+      "error_type": "ModelBehaviorError",
+      "elapsed_seconds": 31.14
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "scope": "real_model_guidance_ablation_smoke",
+  "model": "deepseek-flash",
+  "paper_id": "2210.03629v3",
+  "pdf_sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+  "parsed_pages": 33,
+  "semantic_quality_measured": false,
+  "human_reviewed": false,
+  "fresh_external_sources_used": false,
+  "reasoning_effort": "none",
+  "protocol_version": 2,
+  "variants": [
+    {
+      "guidance_enabled": false,
+      "status": "failed",
+      "error_type": "ModelBehaviorError",
+      "elapsed_seconds": 22.48,
+      "observed_usage": {
+        "tool_calls": 12,
+        "model_requests": 8,
+        "total_tokens": 82503
+      },
+      "event_kinds": {
+        "queued": 1,
+        "running": 1,
+        "planning": 1,
+        "context_budget": 8,
+        "model_request": 8,
+        "model_usage": 8,
+        "context_usage": 8,
+        "evidence": 12,
+        "report_start": 1,
+        "report_delta": 62
+      }
+    },
+    {
+      "guidance_enabled": true,
+      "status": "failed",
+      "error_type": "ResearchError",
+      "elapsed_seconds": 15.96,
+      "observed_usage": {
+        "tool_calls": 5,
+        "model_requests": 4,
+        "total_tokens": 27759
+      },
+      "event_kinds": {
+        "queued": 1,
+        "running": 1,
+        "planning": 1,
+        "context_budget": 4,
+        "model_request": 4,
+        "model_usage": 4,
+        "context_usage": 4,
+        "retrieval": 3,
+        "evidence": 2,
+        "report_start": 1,
+        "report_delta": 52
+      }
+    }
+  ]
+}

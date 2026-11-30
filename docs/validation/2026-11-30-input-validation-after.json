@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "running_mode": "live",
+  "running_schema_matches_current": true,
+  "allow_cloud_knowledge_supported": true,
+  "safe_invalid_probe_rejects_topic_only": true,
+  "task_count_unchanged": true,
+  "model_called": false,
+  "browser": {
+    "question_restored": true,
+    "error_visible": false,
+    "start_enabled": true
+  },
+  "guidance_backend": "local"
+}

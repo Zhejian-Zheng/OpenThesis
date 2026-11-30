@@ -1,0 +1,57 @@
+{
+  "check": "pdf_input_streaming_http",
+  "checked_at": "2026-11-30T07:01:01.980546+00:00",
+  "model": "scripted_fixture",
+  "source_pdf_bytes": 633805,
+  "source_pdf_sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+  "checks": [
+    {
+      "input": "uploaded_pdf",
+      "task_id": "6d683829-918c-4164-99f1-24ebef2188c0",
+      "status": "partial",
+      "first_draft_seconds": 0.925,
+      "terminal_seconds": 1.399,
+      "reconnected_after_id": 19,
+      "duplicate_events": false,
+      "pdf_sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+      "first_catalog_count": 24,
+      "next_catalog_offset": 24,
+      "usage": {
+        "summary_policy": "claim_bound_v1",
+        "summary_claim_indexes": [
+          0
+        ],
+        "semantic_validation": "unreviewed",
+        "citation_check": "provenance_only",
+        "citation_spans": [
+          {
+            "claim_index": 0,
+            "citation_index": 0,
+            "evidence_id": "755fb56e385eabbb2ca3b8f8",
+            "source_kind": "pdf",
+            "pdf_page_index": 1,
+            "start": 0,
+            "end": 160,
+            "ambiguous": false,
+            "content_hash": "09c44d5fa42d8f6d2991f05ddeb730ba7fd9d8d888a8c952807f8a69869d1fd2",
+            "snapshot_sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+            "normalized_quote_sha256": "4a1c8d45c0db28fd5079a1174dcb7a45c59ae9074105c6ea80e7c308e7ab6509",
+            "raw_span_sha256": "258903abc3e0eee834ae4b98a9c02f16754b0d30975a12eaeecbab5b344d6183"
+          }
+        ],
+        "guidance_enabled": true,
+        "guidance_calls": 0,
+        "report_repair_attempts": 0,
+        "report_finalization_forced": false,
+        "citation_strategy": "source_spans_v1",
+        "tool_calls": 2,
+        "model_requests": 3,
+        "total_tokens": 60,
+        "context_peak_input_bytes": 17947,
+        "context_input_limit_bytes": 48000,
+        "context_compactions": 0
+      }
+    }
+  ],
+  "status": "passed"
+}

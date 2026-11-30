@@ -1,0 +1,13 @@
+{
+  "scope": "installed_wheel_resources_and_cli",
+  "status": "passed",
+  "isolated_python": true,
+  "cwd_outside_repository": true,
+  "unit_count": 18,
+  "source_count": 11,
+  "default_control_count": 50,
+  "catalog_version": "ffa1044140c121d3e11bc6de1c9f42513fa50aefdcf634b26bda0ba0ff4978ac",
+  "wheel_sha256": "d13c734eb539b9d840367d5af3d9838237aceebe52fe0b88a27e476403242689",
+  "model_called": false,
+  "dify_called": false
+}

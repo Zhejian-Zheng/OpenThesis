@@ -1,0 +1,22 @@
+{
+  "scope": "frozen_source_citation_smoke_not_semantic_evaluation",
+  "injected_invalid_draft": false,
+  "source_pages": 36,
+  "source_task_modified": false,
+  "cloud_called": false,
+  "fresh_discovery_enabled": false,
+  "status": "passed",
+  "human_reviewed": false,
+  "citation_errors": 0,
+  "claim_count": 7,
+  "coverage": "limited",
+  "repair_attempts": 0,
+  "forced_finalization": true,
+  "citation_strategy": "source_spans_v1",
+  "context_peak_input_bytes": 46428,
+  "usage": {
+    "tool_calls": 7,
+    "model_requests": 5,
+    "total_tokens": 37818
+  }
+}

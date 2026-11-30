@@ -1,0 +1,65 @@
+{
+  "scope": "real_model_guidance_ablation_smoke",
+  "model": "deepseek-flash",
+  "paper_id": "2210.03629v3",
+  "pdf_sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+  "parsed_pages": 33,
+  "semantic_quality_measured": false,
+  "human_reviewed": false,
+  "fresh_external_sources_used": false,
+  "reasoning_effort": "none",
+  "protocol_version": 2,
+  "variants": [
+    {
+      "guidance_enabled": false,
+      "status": "failed",
+      "error_type": "ResearchError",
+      "failure_categories": [
+        "quote_not_found",
+        "quote_count_mismatch"
+      ],
+      "elapsed_seconds": 19.26,
+      "observed_usage": {
+        "tool_calls": 10,
+        "model_requests": 7,
+        "total_tokens": 75581
+      },
+      "event_kinds": {
+        "queued": 1,
+        "running": 1,
+        "planning": 1,
+        "context_budget": 7,
+        "model_request": 7,
+        "model_usage": 7,
+        "context_usage": 7,
+        "evidence": 7,
+        "retrieval": 3,
+        "report_start": 1,
+        "report_delta": 47
+      }
+    },
+    {
+      "guidance_enabled": true,
+      "status": "failed",
+      "error_type": "MaxTurnsExceeded",
+      "elapsed_seconds": 7.88,
+      "observed_usage": {
+        "tool_calls": 14,
+        "model_requests": 8,
+        "total_tokens": 80255
+      },
+      "event_kinds": {
+        "queued": 1,
+        "running": 1,
+        "planning": 1,
+        "context_budget": 8,
+        "model_request": 8,
+        "model_usage": 8,
+        "context_usage": 8,
+        "evidence": 10,
+        "retrieval": 3,
+        "directory": 1
+      }
+    }
+  ]
+}
