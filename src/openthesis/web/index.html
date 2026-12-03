@@ -35,17 +35,17 @@
   <main id="main" tabindex="-1" data-view="new">
     <div id="error" role="alert" hidden></div>
     <section id="new-view" class="new-view" aria-labelledby="welcome-title">
-      <div class="intro"><h1 id="welcome-title">从问题开始研究</h1><p>检索论文，精读原文，整理有据可查的结论。</p></div>
+      <div class="intro"><h1 id="welcome-title">读懂贡献，核对实验条件</h1><p>阅读少量论文，逐条回原文核查关键判断。</p></div>
       <form id="research-form" class="composer">
         <label for="topic" class="visually-hidden">研究问题</label>
-        <textarea id="topic" maxlength="2000" placeholder="提出一个研究问题，或粘贴论文链接…" aria-describedby="input-hint"></textarea>
+        <textarea id="topic" maxlength="2000" placeholder="你想核对这几篇论文的什么判断？" aria-describedby="input-hint"></textarea>
         <div id="selected-files" class="selected-files" aria-live="polite"></div>
         <div class="composer-toolbar">
           <div class="source-actions">
             <button id="attach-pdf" class="text-button" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 10 5-5a3 3 0 0 1 4 4l-7 7a4 4 0 0 1-6-6l7-7M6 12l6-6"/></svg>添加 PDF</button>
             <button id="links-toggle" class="text-button" type="button" aria-expanded="false" aria-controls="links-panel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 12 4-4M7 13l-1 1a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0M13 7l1-1a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0"/></svg>论文链接</button>
           </div>
-          <button id="start-research" type="submit">开始研究</button>
+          <button id="start-research" type="submit">准备阅读</button>
         </div>
         <input id="pdf-files" class="visually-hidden" tabindex="-1" type="file" accept="application/pdf,.pdf" multiple aria-label="上传 PDF">
         <div id="links-panel" class="links-panel" hidden>
@@ -56,11 +56,25 @@
       </form>
       <div class="composer-notes">
         <p id="input-hint" class="visually-hidden">支持研究问题、论文链接与 PDF 原件。</p>
-        <details class="reading-settings"><summary>阅读设置</summary><label for="max-papers">最多精读 <input id="max-papers" type="number" min="1" max="8" value="3"> 篇论文</label><label id="cloud-knowledge-option" class="cloud-consent" hidden><input id="allow-cloud-knowledge" type="checkbox">允许将本任务论文内容和检索问题发送至 Dify。远程模型仍按现有配置接收研究片段。</label></details>
+        <details class="reading-settings"><summary>阅读设置</summary><label for="subquestions">子问题（可选，每行一个，最多 6 条）<textarea id="subquestions" form="research-form" maxlength="3005" placeholder="核对数据划分&#10;检查训练预算"></textarea></label><label for="max-papers">最多精读 <input id="max-papers" type="number" min="1" max="8" value="3"> 篇论文</label><label id="cloud-knowledge-option" class="cloud-consent" hidden><input id="allow-cloud-knowledge" type="checkbox">允许将本任务论文内容和检索问题发送至 Dify。远程模型仍按现有配置接收研究片段。</label></details>
       </div>
       <p id="upload-status" class="muted" role="status"></p>
     </section>
-    <section id="detail" class="research-document" hidden aria-label="研究结果"></section>
+    <section id="conversation" class="research-document conversation" hidden aria-label="研究会话">
+      <h2 id="conversation-title">研究会话</h2>
+      <p id="conversation-connection" class="muted" role="status"></p>
+      <div id="conversation-timeline" class="conversation-timeline"></div>
+      <details id="conversation-artifact" class="conversation-artifact" hidden><summary>查看引用与研究产物</summary><div id="artifact-host"></div></details>
+      <details id="conversation-memory" class="conversation-memory"><summary>本会话使用的记忆</summary><p class="muted">只显示全局偏好及当前专题、会话的记忆；可撤销后续使用。</p><div id="conversation-memories"></div></details>
+      <form id="conversation-form" class="composer conversation-composer">
+        <p id="conversation-reference" class="muted" hidden></p>
+        <label for="conversation-input" class="visually-hidden">继续追问</label>
+        <textarea id="conversation-input" maxlength="2000" required placeholder="继续追问，或纠正刚才的条件…"></textarea>
+        <div class="composer-toolbar"><label class="source-policy" for="conversation-source-policy">资料范围 <select id="conversation-source-policy"><option value="existing">已有材料</option><option value="allow_new">允许检索新来源</option></select></label><button id="conversation-send" type="submit">发送</button></div>
+        <p id="conversation-queue" class="muted" role="status"></p>
+      </form>
+    </section>
+    <div id="legacy-detail-host" class="legacy-detail-host"><section id="detail" class="research-document" hidden aria-label="研究结果"></section></div>
     <footer>请结合原文与实验条件核对结论。</footer>
   </main>
 </body>

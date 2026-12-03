@@ -37,6 +37,12 @@ class Settings(ResearchToolSettings):
     model_base_url: str | None = None
     model_reasoning_effort: Literal["none", "low", "medium", "high", "max"] | None = None
     openai_api_key: SecretStr | None = None
+    report_model: str = ""
+    report_model_base_url: str | None = None
+    report_model_api_key: SecretStr | None = None
+    report_model_reasoning_effort: Literal["none", "low", "medium", "high", "max"] | None = None
+    training_capture_enabled: bool = False
+    training_capture_dir: Path = Path("data/training/captures")
     knowledge_backend: Literal["local", "dify"] = "local"
     guidance_backend: Literal["local", "dify"] = "local"
     guidance_enabled: bool = True
@@ -49,6 +55,10 @@ class Settings(ResearchToolSettings):
     lease_seconds: float = Field(default=60, ge=3)
     max_pdf_memory_mb: int = Field(default=512, ge=128, le=2048)
     research_mcp_enabled: bool = False
+    conversations_enabled: bool = True
+    context_conversation_bytes: int = Field(default=6000, ge=1000, le=20000)
+    context_report_bytes: int = Field(default=6000, ge=1000, le=20000)
+    context_report_window_bytes: int = Field(default=1200, ge=400, le=8000)
     context_max_input_bytes: int = Field(default=48000, ge=16000, le=256000)
     context_workspace_bytes: int = Field(default=12000, ge=4000, le=24000)
     context_tool_output_bytes: int = Field(default=8000, ge=2000, le=16000)
@@ -72,12 +82,12 @@ class Settings(ResearchToolSettings):
             )
         return self
 
-    @field_validator("openai_api_key", "dify_api_key", mode="before")
+    @field_validator("openai_api_key", "dify_api_key", "report_model_api_key", mode="before")
     @classmethod
     def empty_secret(cls, value: Any) -> Any:
         return None if isinstance(value, str) and not value.strip() else value
 
-    @field_validator("model_reasoning_effort", mode="before")
+    @field_validator("model_reasoning_effort", "report_model_reasoning_effort", mode="before")
     @classmethod
     def empty_reasoning_effort(cls, value: Any) -> Any:
         return None if isinstance(value, str) and not value.strip() else value
@@ -106,7 +116,7 @@ class Settings(ResearchToolSettings):
             ) from None
         return value
 
-    @field_validator("model", "dify_dataset_id", "guidance_dataset_id")
+    @field_validator("model", "report_model", "dify_dataset_id", "guidance_dataset_id")
     @classmethod
     def model_name(cls, value: str) -> str:
         return value.strip()
@@ -155,7 +165,21 @@ class Settings(ResearchToolSettings):
             raise ValueError("Dify guidance and paper evidence require separate datasets")
         return self
 
-    @field_validator("model_base_url", mode="before")
+    @model_validator(mode="after")
+    def report_model_configuration(self) -> "Settings":
+        if not self.report_model and any(
+            (
+                self.report_model_base_url,
+                self.report_model_api_key,
+                self.report_model_reasoning_effort,
+            )
+        ):
+            raise ValueError("Report model overrides require a report model name")
+        if self.report_model_base_url and not self.report_model_api_key:
+            raise ValueError("A separate report endpoint requires its own explicit API key")
+        return self
+
+    @field_validator("model_base_url", "report_model_base_url", mode="before")
     @classmethod
     def model_address(cls, value: Any) -> str | None:
         if value is None or value == "":

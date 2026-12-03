@@ -30,6 +30,9 @@ def configuration_report(settings: Settings) -> dict[str, Any]:
         "guidance_backend": settings.guidance_backend,
         "guidance_enabled": settings.guidance_enabled,
         "model_base_override_configured": bool(settings.model_base_url),
+        "report_model_enabled": bool(settings.report_model),
+        "report_endpoint_override_configured": bool(settings.report_model_base_url),
+        "training_capture_enabled": settings.training_capture_enabled,
         "guidance_dify_configured": bool(
             settings.dify_base_url and settings.guidance_dataset_id and settings.dify_api_key
         ),

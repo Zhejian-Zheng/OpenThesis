@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "protocol_date": "2026-11-30",
+  "reviewed_date": "2026-12-01",
+  "status": "planned",
+  "purpose": "评估贡献、实验条件、语义支持与正确判断所需时间",
+  "current_cli_compatible": false,
+  "execution_note": "仅为设计元数据；不支持直接传给 openthesis evaluate。所有真实材料、参与者、预算及评分均待落实。",
+  "freeze_requirements": {
+    "corpus": false,
+    "gold_and_rubric": false,
+    "model_and_prompts": false,
+    "budget_and_price_version": false,
+    "participant_schedule": false
+  },
+  "paper_slots": [
+    {"id": "P01", "block_id": "B01", "selection_focus": "常规方法贡献与完整实验", "canonical_id": null, "pdf_sha256": null},
+    {"id": "P02", "block_id": "B01", "selection_focus": "相近任务与大体可比设置", "canonical_id": null, "pdf_sha256": null},
+    {"id": "P03", "block_id": "B02", "selection_focus": "数据集、划分或评测协议差异", "canonical_id": null, "pdf_sha256": null},
+    {"id": "P04", "block_id": "B02", "selection_focus": "同主题但不能直接进行数值排名", "canonical_id": null, "pdf_sha256": null},
+    {"id": "P05", "block_id": "B03", "selection_focus": "准确率与效率取舍", "canonical_id": null, "pdf_sha256": null},
+    {"id": "P06", "block_id": "B03", "selection_focus": "硬件、预算、单位与计时口径", "canonical_id": null, "pdf_sha256": null},
+    {"id": "P07", "block_id": "B04", "selection_focus": "附录限定与消融", "canonical_id": null, "pdf_sha256": null},
+    {"id": "P08", "block_id": "B04", "selection_focus": "负面结果与信息不足", "canonical_id": null, "pdf_sha256": null},
+    {"id": "P09", "block_id": "B05", "selection_focus": "长文或复杂表格", "canonical_id": null, "pdf_sha256": null},
+    {"id": "P10", "block_id": "B05", "selection_focus": "脚注、解释张力与覆盖边界", "canonical_id": null, "pdf_sha256": null}
+  ],
+  "task_types": [
+    {"id": "T1", "focus": "贡献与实验支持"},
+    {"id": "T2", "focus": "关键实验条件与可比性"},
+    {"id": "T3", "focus": "推广判断、局限与信息不足"}
+  ],
+  "blocks": [
+    {"id": "B01", "paper_slots": ["P01", "P02"], "task_ids": ["B01-T1", "B01-T2", "B01-T3"]},
+    {"id": "B02", "paper_slots": ["P03", "P04"], "task_ids": ["B02-T1", "B02-T2", "B02-T3"]},
+    {"id": "B03", "paper_slots": ["P05", "P06"], "task_ids": ["B03-T1", "B03-T2", "B03-T3"]},
+    {"id": "B04", "paper_slots": ["P07", "P08"], "task_ids": ["B04-T1", "B04-T2", "B04-T3"]},
+    {"id": "B05", "paper_slots": ["P09", "P10"], "task_ids": ["B05-T1", "B05-T2", "B05-T3"]}
+  ],
+  "arms": [
+    {"id": "A", "method": "openthesis_frozen_sources", "guidance_enabled": false, "external_discovery": false},
+    {"id": "B", "method": "same_model_direct_reading", "guidance_enabled": false, "external_discovery": false}
+  ],
+  "budget_proposal": {
+    "status": "calibrate_then_freeze",
+    "deadline_seconds": 300,
+    "aggregate_input_tokens": 80000,
+    "aggregate_output_tokens_including_reported_reasoning": 10000,
+    "per_call_output_tokens": 5000,
+    "agent_max_model_calls": 12,
+    "agent_max_tool_calls": 18,
+    "max_mechanical_repairs_per_arm": 1,
+    "max_paid_task_envelopes_excluding_calibration": 62,
+    "monetary_cap": null,
+    "price_version": null,
+    "hard_aggregate_token_enforcement_implemented": false
+  },
+  "offline_quality": {
+    "task_count": 15,
+    "arm_count": 2,
+    "planned_outputs": 30,
+    "human_reviewers_per_output": 2,
+    "blind_output_rating": true,
+    "actual_outputs": 0
+  },
+  "usability": {
+    "target_participants": 8,
+    "tasks_per_participant": 4,
+    "sessions_per_arm_per_participant": 2,
+    "planned_sessions": 32,
+    "session_limit_minutes": 25,
+    "repeat_paper_block_within_participant": false,
+    "participants_blind_to_interface": false,
+    "actual_participants": 0,
+    "actual_sessions": 0
+  },
+  "advancement_hypotheses": {
+    "minimum_usable_agent_outputs": 14,
+    "unresolved_fraction_max_per_label_dimension": 0.05,
+    "strict_factual_accuracy_min": 0.9,
+    "semantic_support_rate_min": 0.9,
+    "weighted_omission_rate_max": 0.15,
+    "critical_errors_max": 0,
+    "correct_completion_rate_allowed_drop_percentage_points": 5,
+    "successful_session_median_total_time_reduction_target": 0.2,
+    "interpretation": "小样本继续试用的决策假设，不是已验证结果或上线标准；失败和超时同时报告。"
+  },
+  "data_separation": {
+    "gold_answers_in_production_rag": false,
+    "review_outputs_auto_approved_for_training": false,
+    "split_unit_if_future_training": "paper_family",
+    "private_source_text_in_git": false
+  }
+}

@@ -7,12 +7,16 @@ separate reserve. Actual model usage is recorded independently.
 """
 
 import json
+import logging
+from itertools import zip_longest
 from typing import Any
 
 from openthesis.config import Settings
 from openthesis.domain import ResearchError, ResearchRequest
 from openthesis.research.documents import input_paper_ids
 from openthesis.storage import Repository
+
+logger = logging.getLogger(__name__)
 
 
 def json_text(value: Any) -> str:
@@ -103,6 +107,9 @@ async def workspace(
     report_phase: str = "research",
     report_context: list[dict[str, Any]] | None = None,
     research_model_limit: int | None = None,
+    include_memories: bool = True,
+    conversation_context: dict[str, Any] | None = None,
+    report_context_budget: int = 6000,
 ) -> str:
     task = await repo.get_task(task_id)
     usage = task["usage"] if task else {}
@@ -129,19 +136,42 @@ async def workspace(
             "never infer unseen results."
         ),
     }
+    if request.structured_reading or request.subquestions:
+        plan = usage.get("research_plan", {})
+        result["research_plan"] = {
+            "semantic_completion_verified": False,
+            "subquestions": [
+                {
+                    "id": item["id"],
+                    "question": clip_text(item["question"], 500),
+                    "status": item["status"],
+                    "gaps": [clip_text(gap, 200) for gap in item["gaps"][:3]],
+                    "provided_evidence_ids": item["provided_evidence_ids"][:6],
+                }
+                for item in plan.get("subquestions", [])[:6]
+            ],
+            "provided_window_count": len(plan.get("read_windows", [])),
+        }
+    if conversation_context is not None:
+        result.pop("research_question")
+        result["conversation_context"] = conversation_context
     if byte_size(result) > budget:
         raise ResearchError("研究问题超过工作上下文预算；请缩短问题")
     if report_context:
-        available = min(6000, budget - byte_size(result) - 512)
+        available = min(report_context_budget, budget - byte_size(result) - 512)
         if available < 512:
             raise ResearchError("报告修复上下文预算不足；请缩短研究问题")
         result["report_context"] = json.loads(bounded_list(report_context, available, key="items"))
-    for raw in (await repo.list_memories())[:12]:
-        preference = {"key": clip_text(raw["key"], 80), "content": clip_text(raw["content"], 160)}
+    from openthesis.longterm import recall_memories
+
+    preferences = await recall_memories(repo, query=request.topic) if include_memories else []
+    for raw in preferences[:12]:
+        preference = {"key": raw["key"], "content": raw["content"]}
         if byte_size(result) + byte_size(preference) > budget - 3000:
             break
         result["confirmed_preferences"].append(preference)
-    for raw in (await repo.papers(task_id))[:32]:
+    saved_papers = (await repo.papers(task_id))[:32]
+    for raw in saved_papers:
         paper = {
             "id": raw["id"],
             "title": clip_text(raw["title"], 240),
@@ -150,7 +180,18 @@ async def workspace(
         if byte_size(result) + byte_size(paper) > budget - 1000:
             break
         result["saved_papers"].append(paper)
-    refs = await repo.evidence_catalog(task_id, limit=24)
+    if saved_papers:
+        samples = [
+            await repo.evidence_catalog(task_id, paper_id=paper["id"], limit=3)
+            for paper in saved_papers[:8]
+        ]
+        refs = [item for group in zip_longest(*samples) for item in group if item is not None]
+    else:
+        refs = await repo.evidence_catalog(task_id, limit=24)
+    result["evidence_directory_notice"] = (
+        "Sampled page metadata only, not a complete source inventory. "
+        "Use list_evidence with paper_id and pagination; omitted pages are not missing material."
+    )
     for ref in refs:
         if byte_size(result) + byte_size(ref) + 64 > budget:
             break
@@ -244,12 +285,29 @@ class ContextPolicy:
         self.report_context: list[dict[str, Any]] = []
         self.research_model_limit: int | None = None
         self.output_type: Any = None
+        self.include_memories = True
+        self.last_model_input: dict[str, Any] | None = None
+        self.last_manifest_id: str | None = None
 
     async def filter(self, data: Any) -> Any:
         from agents.agent_output import AgentOutputSchema
         from agents.run_config import ModelInputData
 
         from openthesis.domain import Report
+        from openthesis.research.context_compiler import compile_context, record_model_input
+
+        conversation_context = await compile_context(
+            self.repo,
+            self.task_id,
+            self.request,
+            min(
+                self.settings.context_conversation_bytes,
+                self.settings.context_workspace_bytes - 2000,
+            ),
+        )
+        self.last_manifest_id = (
+            conversation_context["manifest_id"] if conversation_context else None
+        )
 
         root = await workspace(
             self.repo,
@@ -259,6 +317,9 @@ class ContextPolicy:
             report_phase=self.report_phase,
             report_context=self.report_context,
             research_model_limit=self.research_model_limit,
+            include_memories=self.include_memories and conversation_context is None,
+            conversation_context=conversation_context,
+            report_context_budget=self.settings.context_report_bytes,
         )
         tools = [
             {
@@ -277,7 +338,35 @@ class ContextPolicy:
             AgentOutputSchema(self.output_type or Report).json_schema(),
             self.settings.context_max_input_bytes,
         )
+        if conversation_context is not None:
+            await record_model_input(
+                self.repo,
+                conversation_context["manifest_id"],
+                {
+                    "instructions": data.model_data.instructions,
+                    "input": selected,
+                    "tools": tools,
+                    "output_schema": AgentOutputSchema(self.output_type or Report).json_schema(),
+                },
+            )
         self.peak_input_bytes = max(self.peak_input_bytes, metrics["input_bytes"])
         self.compactions += bool(metrics["dropped_items"])
         await self.repo.event(self.task_id, self.owner, "context_budget", json_text(metrics))
+        if self.settings.training_capture_enabled:
+            from openthesis.capture import visible_model_input
+
+            try:
+                self.last_model_input = {
+                    "instructions": data.model_data.instructions or "",
+                    "input": visible_model_input(selected),
+                    "tools": tools,
+                    "output_schema": AgentOutputSchema(self.output_type or Report).json_schema(),
+                    "phase": self.report_phase,
+                    "model": self.settings.report_model
+                    if data.agent.name == "OpenThesis report" and self.settings.report_model
+                    else self.settings.model,
+                }
+            except Exception as error:
+                self.last_model_input = None
+                logger.error("training_input_capture_failed type=%s", type(error).__name__)
         return ModelInputData(input=selected, instructions=data.model_data.instructions)

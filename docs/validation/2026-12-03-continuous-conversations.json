@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "status": "local_engineering_checks_passed",
+  "pytest": {
+    "passed": 376,
+    "seconds": 25.52,
+    "command": ".venv/bin/pytest -q"
+  },
+  "static_checks": {
+    "ruff_check": "passed",
+    "ruff_format_check": {
+      "passed": true,
+      "files": 107
+    },
+    "node_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "browser": [
+    {
+      "artifact": "docs/validation/2026-12-03-conversation-browser.json",
+      "checks_passed": 18,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "artifact": "docs/validation/2026-12-03-conversation-browser-mobile.json",
+      "checks_passed": 18,
+      "viewport": {
+        "width": 390,
+        "height": 1000
+      }
+    },
+    {
+      "artifact": "docs/validation/2026-12-03-workspace-browser.json",
+      "checks_passed": 10,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "artifact": "docs/validation/2026-12-03-workspace-browser-mobile.json",
+      "checks_passed": 10,
+      "viewport": {
+        "width": 390,
+        "height": 1000
+      }
+    }
+  ],
+  "migrations": {
+    "sqlite_upgrade_downgrade_upgrade": "passed",
+    "sqlite_foreign_keys": "passed",
+    "postgresql_offline_ddl": "passed",
+    "postgresql_live": "not_run"
+  },
+  "local_http": {
+    "date": "2026-12-03",
+    "mode": "live",
+    "conversations_available": true,
+    "required_routes": "passed",
+    "task_count": 3,
+    "queued_or_running": 0,
+    "legacy_report_exports": 2,
+    "conversation_count": 0,
+    "current_assets": "passed_exact_source_match",
+    "model_requests_submitted_by_check": 0,
+    "scope": "GET-only local service checks; no research messages submitted",
+    "served_latest_script_sha256": "d49193e0d53defe19a32a9892083e19e50214f8337ef90c31b853dc3ca97b0f3"
+  },
+  "external_model": {
+    "date": "2026-12-03",
+    "status": "not_run",
+    "reason": "automatic_approval_review_rejected_external_model_data_transfer",
+    "provider_requests_executed": 0,
+    "proposed_scope": "isolated two-turn synthetic dialogue and one synthetic preference; configured provider; no research tools",
+    "requires": "explicit authorization for synthetic dialogue and preference transfer to configured provider"
+  },
+  "documentation": {
+    "checked_files": 5,
+    "existing_local_links": 41,
+    "utf8_fences_whitespace": "passed"
+  },
+  "independent_final_rereview": "not_completed_agent_quota",
+  "limitations": [
+    "deterministic constraints can exhaust context budget; no semantic compaction or vector retrieval",
+    "UTF8 estimate, not exact provider tokenizer",
+    "optional semantic assessment not in exchange manifest ledger",
+    "physical immutable-source garbage collection pending",
+    "PostgreSQL live concurrency and human research-quality evaluation not run"
+  ],
+  "artifacts": [
+    {
+      "path": "docs/validation/2026-12-03-conversation-tests.txt",
+      "sha256": "d5d1e23e97d32af441bc8de048625647ab1ed47a7c240e9ce3270efeca54d430"
+    },
+    {
+      "path": "docs/validation/2026-12-03-conversation-browser.json",
+      "sha256": "12fa25de7ce82c3aad3e076c171beb2aeff6d4af39e65211b6102bf89f460da7"
+    },
+    {
+      "path": "docs/validation/2026-12-03-conversation-browser-mobile.json",
+      "sha256": "7aa1864e1a25d63c7055f73fd64062eaaef7116b00cbcc558ff6c7ada7333bfc"
+    },
+    {
+      "path": "docs/validation/2026-12-03-workspace-browser.json",
+      "sha256": "2d18a2b14787b6883ee592333227439b8169e9c5b1d18df362776e2731b5ef8b"
+    },
+    {
+      "path": "docs/validation/2026-12-03-workspace-browser-mobile.json",
+      "sha256": "3bfb88187cfa54b646e2faadfb0dade80f3d79d53e4fd239655cd9904c3879f2"
+    },
+    {
+      "path": "docs/validation/2026-12-03-conversation-migration.json",
+      "sha256": "bfa6df27288443b8008397946137751fe2217f68fa7a1016fae8e070c884cf31"
+    },
+    {
+      "path": "docs/validation/2026-12-03-conversation-http.json",
+      "sha256": "0ff96db998133df303d91dcfecc25319d51d13b0236565b17f3a985fc392c3b2"
+    },
+    {
+      "path": "docs/validation/2026-12-03-conversation-live.json",
+      "sha256": "54f37ea735287e678666b658480173410f2914919fa91842857bfcd23b9d9beb"
+    }
+  ]
+}

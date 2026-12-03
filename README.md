@@ -5,6 +5,10 @@ An AI research assistant built with the OpenAI Agents SDK for literature discove
 
 已支持论文链接和 PDF 上传，不需要粘贴全文。研究进度与报告草稿通过可恢复 SSE 实时显示；长论文原文保存在证据库，模型仅接收分页目录和有限片段，每轮执行上下文预算检查。使用方式和边界见 [流式输出与论文输入](docs/streaming-and-paper-inputs.md)。
 
+网页新任务现在生成论文阅读卡、实验条件与比较视图，支持逐条核查、更正、冻结材料补证、历史版本和专题固定引用。模型语义提示与人工核查分别记录，缺少证据时可明确拒答。使用方式见[科研工作台](docs/research-workspace.md)，验证结果见[工程验收](docs/reviews/2026-12-02-research-workspace.md)。[研究者试点协议](docs/evaluation/2026-11-30-researcher-pilot.md)的完整真人试点仍待执行。
+
+已实现持续科研会话：报告完成后可在原会话继续追问，默认显示简短研究说明，支持固定报告版本、上下文检查点和有来源、可撤销的长期记忆。使用与边界见[持续会话说明](docs/continuous-conversations.md)，本地验证与尚未完成的生产能力见[工程验收](docs/reviews/2026-12-03-continuous-conversations.md)。[原设计](docs/superpowers/specs/2026-12-02-continuous-research-conversation-memory-design.md)保留完整目标，不代表其中每项能力均已实现。
+
 ## 本地运行
 
 需要 Python 3.12+ 和 uv。在仓库根目录执行：
@@ -113,6 +117,8 @@ tests/           契约、外部接口、SDK 循环与 API 行为测试
 ```
 
 ## 开发验证
+
+微调准备工具已提供本地候选采集、修订审核、用途权利与论文族导出门禁、冻结资料对照评测及报告阶段模型路由。操作见[微调准备工程](docs/fine-tuning-preparation.md)；捕获默认关闭，不会自动训练或审核模型输出。
 
 ```bash
 uv sync --locked --group dev

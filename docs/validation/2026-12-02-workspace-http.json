@@ -1,0 +1,11 @@
+{
+  "mode": "live",
+  "structured_request_fields": "passed",
+  "workspace_routes": 5,
+  "topics_api_status": 200,
+  "legacy_report_export_status": 200,
+  "task_count": 3,
+  "active_tasks": 0,
+  "subquestion_form": "present",
+  "model_calls_created_by_check": 0
+}

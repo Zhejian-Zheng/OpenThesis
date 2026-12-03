@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "name": "structured reading request and subquestions",
+      "status": "passed"
+    },
+    {
+      "name": "reading cards, missing conditions and safe text",
+      "status": "passed"
+    },
+    {
+      "name": "explicit human review identity scope and revision",
+      "status": "passed"
+    },
+    {
+      "name": "historical version fixed topic reuse",
+      "status": "passed"
+    },
+    {
+      "name": "frozen followup explicit fresh budget",
+      "status": "passed"
+    },
+    {
+      "name": "conflict refreshes head with actionable message",
+      "status": "passed"
+    },
+    {
+      "name": "late workspace never overwrites selected task",
+      "status": "passed"
+    },
+    {
+      "name": "legacy report fallback and honest abstention",
+      "status": "passed"
+    },
+    {
+      "name": "retry preserves published version with separate draft",
+      "status": "passed"
+    },
+    {
+      "name": "responsive layout contains page overflow",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 390,
+    "height": 1000
+  }
+}

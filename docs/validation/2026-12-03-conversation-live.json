@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-03",
+  "status": "not_run",
+  "reason": "automatic_approval_review_rejected_external_model_data_transfer",
+  "provider_requests_executed": 0,
+  "proposed_scope": "isolated two-turn synthetic dialogue and one synthetic preference; configured provider; no research tools",
+  "requires": "explicit authorization for synthetic dialogue and preference transfer to configured provider"
+}

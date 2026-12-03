@@ -13,10 +13,7 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
-    and_,
-    delete,
     func,
-    or_,
     select,
     update,
 )
@@ -128,6 +125,8 @@ class Repository:
         self.sessions = async_sessionmaker(self.engine, expire_on_commit=False)
 
     async def initialize(self) -> None:
+        from openthesis import conversation_store, longterm, workspace_storage  # noqa: F401
+
         async with self.engine.begin() as connection:
             await connection.run_sync(Base.metadata.create_all)
 
@@ -141,19 +140,35 @@ class Repository:
         async with self.sessions.begin() as session:
             session.add(row)
             await session.flush()
-            session.add(EventRow(task_id=row.id, kind="queued", message="研究任务已排队"))
+            from openthesis.conversation_store import record_event
+
+            await record_event(session, row.id, "queued", "研究任务已排队")
         return task_dict(row)
 
     async def get_task(self, task_id: str) -> dict[str, Any] | None:
+        from openthesis.conversation_store import task_deleted_in_session
+
         async with self.sessions() as session:
+            if await task_deleted_in_session(session, task_id):
+                return None
             row = await session.get(TaskRow, task_id)
             return task_dict(row) if row else None
 
     async def list_tasks(self, limit: int = 50) -> list[dict[str, Any]]:
+        from openthesis.conversation_store import ConversationRow, ConversationTurnRow
+
+        hidden = (
+            select(ConversationTurnRow.task_id)
+            .join(ConversationRow, ConversationTurnRow.conversation_id == ConversationRow.id)
+            .where(ConversationRow.status == "deleted")
+        )
         async with self.sessions() as session:
             rows = (
                 await session.scalars(
-                    select(TaskRow).order_by(TaskRow.created_at.desc()).limit(limit)
+                    select(TaskRow)
+                    .where(TaskRow.id.not_in(hidden))
+                    .order_by(TaskRow.created_at.desc())
+                    .limit(limit)
                 )
             ).all()
             return [task_dict(row) for row in rows]
@@ -161,45 +176,16 @@ class Repository:
     async def claim(
         self, owner: str, seconds: float, *, now: datetime | None = None, mode: str | None = None
     ) -> dict[str, Any] | None:
-        now = now or utcnow()
-        eligible = or_(
-            TaskRow.status == TaskStatus.QUEUED,
-            and_(TaskRow.status == TaskStatus.RUNNING, TaskRow.lease_until <= now),
-        )
-        if mode is not None:
-            eligible = and_(eligible, TaskRow.mode == mode)
-        async with self.sessions.begin() as session:
-            candidate = (
-                select(TaskRow.id)
-                .where(eligible)
-                .order_by(TaskRow.created_at)
-                .limit(1)
-                .scalar_subquery()
-            )
-            result = await session.execute(
-                update(TaskRow)
-                .where(TaskRow.id == candidate, eligible)
-                .values(
-                    status=TaskStatus.RUNNING,
-                    lease_owner=owner,
-                    lease_until=now + timedelta(seconds=seconds),
-                    updated_at=now,
-                    attempts=TaskRow.attempts + 1,
-                    error=None,
-                )
-                .returning(TaskRow)
-            )
-            row = result.scalar_one_or_none()
-            if row is None:
-                return None
-            if row.budget_deadline is None:
-                row.budget_deadline = now.timestamp() + row.request["timeout_seconds"]
-            session.add(EventRow(task_id=row.id, kind="running", message="开始或恢复研究任务"))
-            return task_dict(row)
+        from openthesis.conversation_store import claim_task
+
+        return await claim_task(self, owner, seconds, now=now, mode=mode)
 
     async def _guard(
         self, session: AsyncSession, task_id: str, owner: str, *, now: datetime | None = None
     ) -> None:
+        from openthesis.conversation_store import lock_for_task
+
+        await lock_for_task(session, task_id)
         now = now or utcnow()
         result = await session.execute(
             update(TaskRow)
@@ -238,10 +224,23 @@ class Repository:
         report: dict[str, Any] | None = None,
         error: str | None = None,
         usage: dict[str, Any] | None = None,
+        workspace: dict[str, Any] | None = None,
         now: datetime | None = None,
     ) -> None:
+        from openthesis.conversation_store import finish_in_session, record_event
+        from openthesis.longterm import checkpoint_in_session, validate_in_session
+
         async with self.sessions.begin() as session:
             await self._guard(session, task_id, owner, now=now)
+            current_task = await session.get(TaskRow, task_id)
+            effective_usage = {**(current_task.usage if current_task else {}), **(usage or {})}
+            if status in {TaskStatus.COMPLETED, TaskStatus.PARTIAL}:
+                await validate_in_session(session, task_id)
+            publication = None
+            if workspace is not None:
+                from openthesis.workspace_storage import publish_in_session
+
+                publication = await publish_in_session(session, task_id, workspace)
             await session.execute(
                 update(TaskRow)
                 .where(TaskRow.id == task_id)
@@ -249,15 +248,23 @@ class Repository:
                     status=status,
                     report=report,
                     error=error,
-                    usage=usage or {},
+                    usage=effective_usage,
                     lease_owner=None,
                     lease_until=None,
                 )
             )
-            session.add(EventRow(task_id=task_id, kind=status, message=error or "研究任务已结束"))
+            message = await finish_in_session(
+                session, task_id, status, report, usage or {}, workspace_ref=publication
+            )
+            if message is not None:
+                await checkpoint_in_session(session, message)
+            await record_event(session, task_id, status, error or "研究任务已结束")
 
     async def cancel(self, task_id: str) -> bool:
+        from openthesis.conversation_store import finish_in_session, lock_for_task, record_event
+
         async with self.sessions.begin() as session:
+            await lock_for_task(session, task_id)
             result = await session.execute(
                 update(TaskRow)
                 .where(
@@ -272,11 +279,15 @@ class Repository:
                 )
             )
             if result.rowcount:
-                session.add(EventRow(task_id=task_id, kind="cancelled", message="用户取消了任务"))
+                await finish_in_session(session, task_id, TaskStatus.CANCELLED, None, {})
+                await record_event(session, task_id, "cancelled", "用户取消了任务")
             return result.rowcount == 1
 
     async def retry(self, task_id: str) -> bool:
+        from openthesis.conversation_store import lock_for_task, record_event, retry_in_session
+
         async with self.sessions.begin() as session:
+            await lock_for_task(session, task_id)
             result = await session.execute(
                 update(TaskRow)
                 .where(
@@ -300,15 +311,16 @@ class Repository:
                 )
             )
             if result.rowcount:
-                session.add(
-                    EventRow(task_id=task_id, kind="queued", message="保留已有证据，重试任务")
-                )
+                await retry_in_session(session, task_id)
+                await record_event(session, task_id, "queued", "保留已有证据，重试任务")
             return result.rowcount == 1
 
     async def event(self, task_id: str, owner: str, kind: str, message: str) -> None:
+        from openthesis.conversation_store import record_event
+
         async with self.sessions.begin() as session:
             await self._guard(session, task_id, owner)
-            session.add(EventRow(task_id=task_id, kind=kind, message=message[:2000]))
+            await record_event(session, task_id, kind, message)
 
     async def guidance_call_count(self, task_id: str) -> int:
         latest_queue = (
@@ -351,6 +363,8 @@ class Repository:
     async def consume_tool(
         self, task_id: str, owner: str, limit: int, kind: str, message: str
     ) -> int:
+        from openthesis.conversation_store import record_event
+
         async with self.sessions.begin() as session:
             await self._guard(session, task_id, owner)
             count = await session.scalar(
@@ -364,10 +378,12 @@ class Repository:
             )
             if count is None:
                 raise ResearchError("任务的工具调用预算已用尽，请根据已有证据说明缺口")
-            session.add(EventRow(task_id=task_id, kind=kind, message=message[:2000]))
+            await record_event(session, task_id, kind, message)
             return count
 
     async def consume_model(self, task_id: str, owner: str, limit: int) -> int:
+        from openthesis.conversation_store import record_event
+
         async with self.sessions.begin() as session:
             await self._guard(session, task_id, owner)
             count = await session.scalar(
@@ -381,12 +397,12 @@ class Repository:
             )
             if count is None:
                 raise ResearchError("任务的模型轮次预算已用尽；可保留证据后人工重试")
-            session.add(
-                EventRow(task_id=task_id, kind="model_request", message=f"模型轮次 {count}/{limit}")
-            )
+            await record_event(session, task_id, "model_request", f"模型轮次 {count}/{limit}")
             return count
 
     async def record_model_tokens(self, task_id: str, owner: str, tokens: int) -> None:
+        from openthesis.conversation_store import record_event
+
         async with self.sessions.begin() as session:
             await self._guard(session, task_id, owner)
             await session.execute(
@@ -394,13 +410,16 @@ class Repository:
                 .where(TaskRow.id == task_id)
                 .values(model_tokens_used=TaskRow.model_tokens_used + max(0, tokens))
             )
-            session.add(
-                EventRow(
-                    task_id=task_id,
-                    kind="model_usage",
-                    message=f"模型已报告 token 用量：{max(0, tokens)}",
-                )
+            await record_event(
+                session, task_id, "model_usage", f"模型已报告 token 用量：{max(0, tokens)}"
             )
+
+    async def record_research_plan(self, task_id: str, owner: str, plan: dict[str, Any]) -> None:
+        async with self.sessions.begin() as session:
+            await self._guard(session, task_id, owner)
+            row = await session.get(TaskRow, task_id)
+            assert row is not None
+            row.usage = {**(row.usage or {}), "research_plan": plan}
 
     async def events(self, task_id: str, after: int = 0) -> list[dict[str, Any]]:
         async with self.sessions() as session:
@@ -540,30 +559,16 @@ class Repository:
             )
 
     async def put_memory(self, memory: MemoryInput) -> None:
-        async with self.sessions.begin() as session:
-            await session.merge(
-                MemoryRow(
-                    key=memory.key,
-                    content=memory.content,
-                    source="user_confirmed",
-                    updated_at=utcnow(),
-                )
-            )
+        from openthesis.longterm import put_legacy_memory
+
+        await put_legacy_memory(self, memory)
 
     async def list_memories(self) -> list[dict[str, Any]]:
-        async with self.sessions() as session:
-            rows = (await session.scalars(select(MemoryRow).order_by(MemoryRow.key))).all()
-            return [
-                {
-                    "key": r.key,
-                    "content": r.content,
-                    "source": r.source,
-                    "updated_at": r.updated_at.isoformat(),
-                }
-                for r in rows
-            ]
+        from openthesis.longterm import list_legacy_memories
+
+        return await list_legacy_memories(self)
 
     async def delete_memory(self, key: str) -> bool:
-        async with self.sessions.begin() as session:
-            result = await session.execute(delete(MemoryRow).where(MemoryRow.key == key))
-            return result.rowcount == 1
+        from openthesis.longterm import delete_legacy_memory
+
+        return await delete_legacy_memory(self, key)

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-03",
+  "mode": "live",
+  "conversations_available": true,
+  "required_routes": "passed",
+  "task_count": 3,
+  "queued_or_running": 0,
+  "legacy_report_exports": 2,
+  "conversation_count": 0,
+  "current_assets": "passed_exact_source_match",
+  "model_requests_submitted_by_check": 0,
+  "scope": "GET-only local service checks; no research messages submitted",
+  "served_latest_script_sha256": "d49193e0d53defe19a32a9892083e19e50214f8337ef90c31b853dc3ca97b0f3"
+}

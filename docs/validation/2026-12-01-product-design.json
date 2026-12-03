@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "scope": "design_documents_only",
+  "checks": {
+    "utf8_and_json": "passed",
+    "local_markdown_links_checked": 31,
+    "local_markdown_links": "passed",
+    "markdown_fences_and_trailing_whitespace": "passed",
+    "plan_references_counts_and_unexecuted_status": "passed"
+  },
+  "planned_not_executed": {
+    "paper_slots": 10,
+    "blocks": 5,
+    "offline_tasks": 15,
+    "offline_outputs": 30,
+    "usability_sessions": 32
+  },
+  "manual_review": [
+    "现状与规划分开",
+    "P0不依赖完整阅读卡实施",
+    "相同模型材料与累计预算",
+    "盲评与真实UI使用的边界",
+    "失败超时和不可判定不隐藏",
+    "金标准与生产RAG分离"
+  ],
+  "not_run": [
+    "application_tests",
+    "model_calls",
+    "human_semantic_evaluation",
+    "researcher_sessions"
+  ],
+  "input_sha256": {
+    "README.md": "3a9caaac78ed28cd8c8ac3443e91ff1b8a8049062565a2522a0c789a6a78ae77",
+    "docs/superpowers/specs/2026-11-30-evidence-reading-workspace-design.md": "ce13137d832b1ec2cc0d7f82a255649b9c5b729e95f083462f6f566eed141e6b",
+    "docs/evaluation/2026-11-30-researcher-pilot.md": "5d8d9a8c0f0fc5047ad6fd4ff4ed0316d2f3debf8b9a67cbd4334022e6d998e7",
+    "docs/evaluation/researcher-pilot-plan.json": "4a3d05c301b47256ca800e7498b652efd64c35618ad42783463289a188709a5a"
+  }
+}

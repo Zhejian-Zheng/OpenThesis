@@ -5,7 +5,10 @@ from sqlalchemy.pool import NullPool
 
 from alembic import context
 from openthesis.config import Settings
+from openthesis.conversation_store import ConversationRow  # noqa: F401
+from openthesis.longterm import MemoryItemRow  # noqa: F401
 from openthesis.storage import Base
+from openthesis.workspace_storage import WorkspaceVersionRow  # noqa: F401
 
 settings = Settings()
 

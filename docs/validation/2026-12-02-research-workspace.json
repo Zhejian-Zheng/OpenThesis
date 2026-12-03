@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-02",
+  "pytest": {
+    "passed": 302,
+    "seconds": 25.1
+  },
+  "ruff": "passed",
+  "javascript_syntax": "passed",
+  "git_diff_whitespace": "passed",
+  "chrome": {
+    "1440": {
+      "checks": 10,
+      "passed": true
+    },
+    "390": {
+      "checks": 10,
+      "passed": true
+    }
+  },
+  "migration": {
+    "sqlite_upgrade_downgrade_upgrade": "passed",
+    "sqlite_foreign_keys": "passed",
+    "postgresql_offline_ddl": "passed",
+    "postgresql_live": "not_run"
+  },
+  "http": {
+    "mode": "live",
+    "structured_request_fields": "passed",
+    "workspace_routes": 5,
+    "topics_api_status": 200,
+    "legacy_report_export_status": 200,
+    "task_count": 3,
+    "active_tasks": 0,
+    "subquestion_form": "present",
+    "model_calls_created_by_check": 0
+  },
+  "materials": {
+    "papers": 10,
+    "cases": 15,
+    "pages": 172,
+    "gold": "unreviewed",
+    "training_rights": "unknown",
+    "attachments": "unverified"
+  },
+  "live_smoke": {
+    "debug_runs": 5,
+    "observed_total_tokens": 200024,
+    "final": {
+      "checked_at": "2026-12-02T02:48:13.660068+00:00",
+      "execution_backend": "configured_provider",
+      "suite_file_sha256": "b334b277a2b5c6fc2d806db5f42e5ee0c623c41e1ce907996cdf0aab033c472d",
+      "model": "deepseek-flash",
+      "context_max_input_bytes": 48000,
+      "context_window_budget_tokens": 64000,
+      "paper_versions": {
+        "react": "2210.03629v3",
+        "reflexion": "2303.11366v4"
+      },
+      "parsed_pages": 52,
+      "budget": {
+        "max_turns": 6,
+        "max_tool_calls": 8,
+        "timeout_seconds": 180
+      },
+      "human_review": "unreviewed",
+      "quality_score": null,
+      "status": "partial",
+      "decision": "answer",
+      "claims": 4,
+      "citation_errors": 0,
+      "readcards": 2,
+      "experiments": 2,
+      "comparisons": 1,
+      "provided_windows": 6,
+      "subquestion_states": [
+        "answer_candidate",
+        "answer_candidate"
+      ],
+      "semantic_status": "assessed",
+      "semantic_labels": [
+        "supported",
+        "supported",
+        "partial",
+        "supported"
+      ],
+      "usage": {
+        "model_requests": 5,
+        "tool_calls": 5,
+        "total_tokens": 29983,
+        "citation_repairs": null
+      },
+      "within_budget": true
+    },
+    "quality_score": null
+  },
+  "human_pilot": "not_run",
+  "postgresql_live": "not_run",
+  "weight_training": "not_run",
+  "env_modified": false,
+  "local_service": "http://127.0.0.1:8000"
+}
