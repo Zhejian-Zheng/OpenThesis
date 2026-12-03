@@ -1,0 +1,150 @@
+{
+  "assessment_date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "scope": "fine_tuning_readiness_assessment_not_training",
+  "application_code_changed": false,
+  "environment_changed": false,
+  "database_mutated": false,
+  "training_started": false,
+  "live_generation_model_called": false,
+  "human_semantic_evaluation_run": false,
+  "inspection_method": "sqlite_uri_mode_ro_aggregate_only_no_questions_or_evidence_text_exported",
+  "effective_nonsecret_config": {
+    "mode": "live",
+    "model": "deepseek-flash",
+    "provider_host": "api.deepseek.com",
+    "knowledge_backend": "local",
+    "guidance_backend": "local",
+    "guidance_enabled": true
+  },
+  "local_database_aggregate": {
+    "tables": [
+      "research_events",
+      "research_evidence",
+      "research_papers",
+      "research_tasks",
+      "user_memories"
+    ],
+    "task_counts": [
+      {
+        "mode": "demo",
+        "status": "completed",
+        "count": 1
+      },
+      {
+        "mode": "live",
+        "status": "failed",
+        "count": 1
+      },
+      {
+        "mode": "live",
+        "status": "partial",
+        "count": 1
+      }
+    ],
+    "paper_records": 17,
+    "evidence_records": 81,
+    "report_counts": [
+      {
+        "mode": "demo",
+        "status": "completed",
+        "count": 1
+      },
+      {
+        "mode": "live",
+        "status": "partial",
+        "count": 1
+      }
+    ],
+    "reports_semantic_state": [
+      {
+        "semantic_validation": "missing",
+        "count": 1
+      },
+      {
+        "semantic_validation": "unreviewed",
+        "count": 1
+      }
+    ]
+  },
+  "training_data_findings": {
+    "approved_training_samples_verifiable_in_inspected_repo_and_db": 0,
+    "external_data_not_inspected": true,
+    "candidate_review_rights_split_export_pipeline_implemented": false,
+    "note": "Materials and mechanically valid reports are not human-approved training targets."
+  },
+  "fresh_checks": [
+    {
+      "command": ".venv/bin/python -m pytest -q",
+      "exit_code": 0,
+      "passed": 187,
+      "duration_seconds": 18.89
+    },
+    {
+      "command": ".venv/bin/python -m openthesis doctor --require-live",
+      "exit_code": 0,
+      "external_connections_verified": false
+    },
+    {
+      "command": ".venv/bin/python -m openthesis evaluate evals/provenance_controls.json --output /tmp/openthesis-finetuning-provenance.json",
+      "exit_code": 0,
+      "summary": {
+        "schema_version": 1,
+        "suite": "synthetic-provenance-controls",
+        "scope": "provenance_regression",
+        "case_count": 7,
+        "expectations_met": 7,
+        "expectations_failed": 0,
+        "semantic_judge_used": false,
+        "provenance_valid_but_reference_unsupported": [
+          "unsupported-number-valid-quote",
+          "cross-dataset-ranking"
+        ],
+        "interpretation": "Passing provenance checks establishes IDs, quote matching and source integrity only. Support labels are supplied reference annotations. This command does not infer support or measure real-world research accuracy."
+      }
+    },
+    {
+      "command": ".venv/bin/python -m openthesis knowledge evaluate --output /tmp/openthesis-finetuning-knowledge.json",
+      "exit_code": 0,
+      "summary": {
+        "schema_version": 1,
+        "scope": "local_retrieval_controls",
+        "label_source": "author_defined_controls_not_human_gold",
+        "model_called": false,
+        "dify_called": false,
+        "semantic_support_measured": false,
+        "catalog_version": "ffa1044140c121d3e11bc6de1c9f42513fa50aefdcf634b26bda0ba0ff4978ac",
+        "case_count": 50,
+        "positive_count": 40,
+        "negative_count": 10,
+        "recall_at_3": 1.0,
+        "mrr_at_3": 1.0,
+        "negative_zero_hit_rate": 1.0,
+        "expectations_failed": 0
+      }
+    }
+  ],
+  "source_sha256": {
+    "src/openthesis/research/engine.py": "024d9d5a0da3d739d1168fd75b06a27d8bb368665c192981d56e1114a0d65209",
+    "src/openthesis/research/context.py": "551b250a45e0c68159029178c9c2d98b9d3f9545a239f808487a547648718ef0",
+    "src/openthesis/research/reporting.py": "60da34b7e70fe60816b6aa90da06a2297e0a36f89c0dde117a3395f13235439b",
+    "src/openthesis/domain.py": "1a785515c1cc0632b9afe1a19d771ad6b9c2e90e09d9003568f036e7d7285fe6",
+    "src/openthesis/storage.py": "9293355befd2c8fe02e63730786ceb06efa3310ab5ee82d57047eeea219aa948",
+    "src/openthesis/evaluation.py": "ceb3aa9e2e604b3857057c9e88860589b88f4501f214f0dc90513f1b1a176311",
+    "src/openthesis/config.py": "f5be0c29318fbe912bed5ad7dabd83bdfc39677af507a897e357b784a5e901ed",
+    "src/openthesis/__main__.py": "e9d1972abfa87508abf4c6c6086e96790e104889425e8e086e56a9e1e4cc987a"
+  },
+  "decision": "start_eval_and_data_preparation; defer_formal_training_until_baseline_data_and_trainable_model_path_are_ready",
+  "artifacts": [
+    "docs/reviews/2026-12-01-fine-tuning-readiness.md",
+    "docs/research/2026-12-01-fine-tuning-official-guidance.md",
+    "docs/validation/2026-12-01-fine-tuning-readiness.json"
+  ],
+  "document_checks": {
+    "utf8": true,
+    "final_newlines": true,
+    "no_trailing_whitespace": true,
+    "fences_balanced": true,
+    "local_links_checked": 9
+  }
+}

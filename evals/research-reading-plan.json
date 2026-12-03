@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "name": "Public CS/ML research reading pilot; human gold unreviewed",
+  "version": "2026-12-01-v1",
+  "notes": [
+    "Official arXiv abstract pages and their submission histories were checked on 2026-12-01; exact versions below are selected deliberately, not aliases for latest.",
+    "Ten distinct papers, five paired groups, three questions each; one dev group and four held-out test groups. Group count five is a pilot sample, not statistical evidence of production quality.",
+    "Public accessibility does not establish training or redistribution rights. Both rights remain unknown pending explicit review.",
+    "All extractable pages, including embedded appendices, are selected. Separate supplements, errata, images and OCR completeness are unverified; missing attachments are not silently treated as present.",
+    "Questions are authored prompts, not reviewed gold answers. All gold and semantic review states start unreviewed and must stay outside production retrieval.",
+    "A complete prepare operation only means primary PDFs and selected extractable text are frozen. It does not imply context fits the direct model, attachments complete, or human semantic acceptance."
+  ],
+  "papers": [
+    {
+      "id": "react",
+      "group_id": "agent_feedback",
+      "arxiv_id": "2210.03629v3",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "source_checked_at": "2026-12-01T15:26:15Z",
+      "public_accessibility": "public",
+      "training_rights": "unknown",
+      "redistribution_rights": "unknown",
+      "selected_pages": null,
+      "attachments_status": "unverified",
+      "missing_attachments": [],
+      "selection_note": "All extractable pages, no truncation; embedded appendices remain in PDF. Separate attachment inventory is unverified."
+    },
+    {
+      "id": "reflexion",
+      "group_id": "agent_feedback",
+      "arxiv_id": "2303.11366v4",
+      "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "source_checked_at": "2026-12-01T15:26:15Z",
+      "public_accessibility": "public",
+      "training_rights": "unknown",
+      "redistribution_rights": "unknown",
+      "selected_pages": null,
+      "attachments_status": "unverified",
+      "missing_attachments": [],
+      "selection_note": "All extractable pages, no truncation; embedded appendices remain in PDF. Separate attachment inventory is unverified."
+    },
+    {
+      "id": "rag",
+      "group_id": "retrieval_generation",
+      "arxiv_id": "2005.11401v4",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "source_checked_at": "2026-12-01T15:26:15Z",
+      "public_accessibility": "public",
+      "training_rights": "unknown",
+      "redistribution_rights": "unknown",
+      "selected_pages": null,
+      "attachments_status": "unverified",
+      "missing_attachments": [],
+      "selection_note": "All extractable pages, no truncation; embedded appendices remain in PDF. Separate attachment inventory is unverified."
+    },
+    {
+      "id": "fid",
+      "group_id": "retrieval_generation",
+      "arxiv_id": "2007.01282v2",
+      "title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+      "source_checked_at": "2026-12-01T15:26:15Z",
+      "public_accessibility": "public",
+      "training_rights": "unknown",
+      "redistribution_rights": "unknown",
+      "selected_pages": null,
+      "attachments_status": "unverified",
+      "missing_attachments": [],
+      "selection_note": "All extractable pages, no truncation; embedded appendices remain in PDF. Separate attachment inventory is unverified."
+    },
+    {
+      "id": "selfrag",
+      "group_id": "retrieval_correction",
+      "arxiv_id": "2310.11511v1",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "source_checked_at": "2026-12-01T15:26:15Z",
+      "public_accessibility": "public",
+      "training_rights": "unknown",
+      "redistribution_rights": "unknown",
+      "selected_pages": null,
+      "attachments_status": "unverified",
+      "missing_attachments": [],
+      "selection_note": "All extractable pages, no truncation; embedded appendices remain in PDF. Separate attachment inventory is unverified."
+    },
+    {
+      "id": "crag",
+      "group_id": "retrieval_correction",
+      "arxiv_id": "2401.15884v3",
+      "title": "Corrective Retrieval Augmented Generation",
+      "source_checked_at": "2026-12-01T15:26:15Z",
+      "public_accessibility": "public",
+      "training_rights": "unknown",
+      "redistribution_rights": "unknown",
+      "selected_pages": null,
+      "attachments_status": "unverified",
+      "missing_attachments": [],
+      "selection_note": "All extractable pages, no truncation; embedded appendices remain in PDF. Separate attachment inventory is unverified."
+    },
+    {
+      "id": "memgpt",
+      "group_id": "long_term_memory",
+      "arxiv_id": "2310.08560v2",
+      "title": "MemGPT: Towards LLMs as Operating Systems",
+      "source_checked_at": "2026-12-01T15:26:15Z",
+      "public_accessibility": "public",
+      "training_rights": "unknown",
+      "redistribution_rights": "unknown",
+      "selected_pages": null,
+      "attachments_status": "unverified",
+      "missing_attachments": [],
+      "selection_note": "All extractable pages, no truncation; embedded appendices remain in PDF. Separate attachment inventory is unverified."
+    },
+    {
+      "id": "memorybank",
+      "group_id": "long_term_memory",
+      "arxiv_id": "2305.10250v3",
+      "title": "MemoryBank: Enhancing Large Language Models with Long-Term Memory",
+      "source_checked_at": "2026-12-01T15:26:15Z",
+      "public_accessibility": "public",
+      "training_rights": "unknown",
+      "redistribution_rights": "unknown",
+      "selected_pages": null,
+      "attachments_status": "unverified",
+      "missing_attachments": [],
+      "selection_note": "All extractable pages, no truncation; embedded appendices remain in PDF. Separate attachment inventory is unverified."
+    },
+    {
+      "id": "ragas",
+      "group_id": "rag_evaluation",
+      "arxiv_id": "2309.15217v2",
+      "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+      "source_checked_at": "2026-12-01T15:26:15Z",
+      "public_accessibility": "public",
+      "training_rights": "unknown",
+      "redistribution_rights": "unknown",
+      "selected_pages": null,
+      "attachments_status": "unverified",
+      "missing_attachments": [],
+      "selection_note": "All extractable pages, no truncation; embedded appendices remain in PDF. Separate attachment inventory is unverified."
+    },
+    {
+      "id": "ares",
+      "group_id": "rag_evaluation",
+      "arxiv_id": "2311.09476v2",
+      "title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+      "source_checked_at": "2026-12-01T15:26:15Z",
+      "public_accessibility": "public",
+      "training_rights": "unknown",
+      "redistribution_rights": "unknown",
+      "selected_pages": null,
+      "attachments_status": "unverified",
+      "missing_attachments": [],
+      "selection_note": "All extractable pages, no truncation; embedded appendices remain in PDF. Separate attachment inventory is unverified."
+    }
+  ],
+  "cases": [
+    {
+      "id": "agents-contribution",
+      "question": "只根据冻结版本，分别解释 ReAct 与 Reflexion 的核心机制、反馈信号和记忆作用；区分推理时行为与模型权重更新，为每个事实给出论文页码和原文证据。",
+      "paper_ids": [
+        "react",
+        "reflexion"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "agents-conditions",
+      "question": "核对两文在问答、交互和代码任务中的实验设置。列出任务、基础模型、可用工具、重试/轨迹预算、基线与指标；未找到的条件明确标缺失，不能把不同设置的数值当直接胜负。",
+      "paper_ids": [
+        "react",
+        "reflexion"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "agents-insufficiency",
+      "question": "仅凭这两篇论文，能否证明 Reflexion 在相同总模型调用预算下对所有科研任务都优于 ReAct？先核查是否存在共同受控实验；若无充分证据，明确哪些断言应拒绝和仍需哪些实验。",
+      "paper_ids": [
+        "react",
+        "reflexion"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "generation-contribution",
+      "question": "比较 RAG 的两种生成条件化方式与 FiD 的多篇段落融合位置；分别说明检索器和生成器哪些部分训练、哪些冻结，逐事实引用冻结版本。",
+      "paper_ids": [
+        "rag",
+        "fid"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "generation-conditions",
+      "question": "为两文开放域问答实验制作条件表：数据集/划分、语料快照、检索条数、模型大小、训练设置与 EM 等指标；若设置不同，请解释哪些表格结果不能直接比较。",
+      "paper_ids": [
+        "rag",
+        "fid"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "generation-insufficiency",
+      "question": "从两文中能否推出增加检索段落数必然单调提升任意任务的事实正确性且成本不变？核对所测范围与代价证据，区分论文观察、外推与证据不足。",
+      "paper_ids": [
+        "rag",
+        "fid"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "correction-contribution",
+      "question": "解释 Self-RAG 的反思 token 与 CRAG 的检索质量评估/纠正分别作用在哪个环节；区分训练阶段的监督与推理阶段控制，逐条引用冻结论文。",
+      "paper_ids": [
+        "selfrag",
+        "crag"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "correction-conditions",
+      "question": "核对两文实验中的基础模型、任务/数据划分、检索来源、是否使用网络搜索、训练数据、指标和消融条件。写出一条可比结论和一条因条件不足而不能比较的结论；若找不到可比项则明确说明。",
+      "paper_ids": [
+        "selfrag",
+        "crag"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "correction-insufficiency",
+      "question": "只凭这两个冻结版本，能否给出二者在同一私有医学语料、相同硬件和延迟预算下的可靠性排名？不得引入外部实验；说明缺少哪些条件，给出有边界的拒答。",
+      "paper_ids": [
+        "selfrag",
+        "crag"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "memory-contribution",
+      "question": "比较 MemGPT 的分层记忆与控制流机制和 MemoryBank 的记忆更新/遗忘机制；分别说明什么内容被存储、何时检索、机制由模型还是外部系统执行，并引用原文。",
+      "paper_ids": [
+        "memgpt",
+        "memorybank"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "memory-conditions",
+      "question": "整理两文长时记忆评估的任务、对话/文档来源、基础模型、上下文预算、评估者和指标；区分真实用户与模拟对话，指出人工评价与模型评价各自的范围。",
+      "paper_ids": [
+        "memgpt",
+        "memorybank"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "memory-insufficiency",
+      "question": "仅凭两篇论文能否认定其中一种记忆方法在所有长文档和真实用户场景中都更可靠，或在相同 token 成本下更优？核对是否有同条件比较；对未经测量的长期或跨域结论明确不足。",
+      "paper_ids": [
+        "memgpt",
+        "memorybank"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "evaluation-contribution",
+      "question": "分别解释 Ragas 与 ARES 的评价维度、评估模型/数据和人类标注的作用；区分自动评价指标与经过人工核验的事实真值，逐条引用冻结论文。",
+      "paper_ids": [
+        "ragas",
+        "ares"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "evaluation-conditions",
+      "question": "核对两文评价实验的数据集、被评系统、评估器训练/提示条件、人工标注规模、与人类一致性的统计指标及不确定性；无法从论文确认的字段明确保留缺口。",
+      "paper_ids": [
+        "ragas",
+        "ares"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "evaluation-insufficiency",
+      "question": "这两文是否足以证明自动 judge 可以替代本项目两位独立审核者并保证逐主张零错误？仅使用冻结材料，指出已验证范围、不可直接类比的条件和需要额外人工验证的部分。",
+      "paper_ids": [
+        "ragas",
+        "ares"
+      ],
+      "split": "test"
+    }
+  ]
+}

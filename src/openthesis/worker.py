@@ -6,6 +6,7 @@ import logging
 import time
 from uuid import uuid4
 
+from openthesis import capture
 from openthesis.config import Settings
 from openthesis.domain import (
     LeaseLost,
@@ -18,6 +19,7 @@ from openthesis.domain import (
 from openthesis.research.documents import input_paper_ids
 from openthesis.research.engine import Engine
 from openthesis.storage import Repository
+from openthesis.workspace import build_workspace
 
 logger = logging.getLogger(__name__)
 
@@ -78,6 +80,13 @@ class Worker:
         request = ResearchRequest.model_validate(task["request"])
         self.active_id = task_id
         heartbeat = asyncio.create_task(self._heartbeat(task_id))
+
+        async def mark_unknown_usage() -> None:
+            from openthesis.research.context_compiler import mark_unresolved_usage
+
+            with contextlib.suppress(Exception):
+                await mark_unresolved_usage(self.repo, task_id, attempt=task["attempts"])
+
         try:
             remaining = min(request.timeout_seconds, task["budget_deadline"] - time.time())
             if remaining <= 0:
@@ -87,27 +96,82 @@ class Worker:
             )
             async with asyncio.timeout(remaining):
                 outcome = await self.active
+            if outcome.report is None:
+                from openthesis.conversation_store import task_context
+
+                if not outcome.reply or await task_context(self.repo, task_id) is None:
+                    raise ResearchError("任务未返回有效的报告或会话回复")
+                outcome.usage["conversation_reply"] = outcome.reply
+                await self.repo.finish(
+                    task_id, self.owner, TaskStatus.COMPLETED, usage=outcome.usage
+                )
+                return
             evidence = await self.repo.evidence(task_id)
             outcome.report = enforce_input_coverage(
                 outcome.report, evidence, input_paper_ids(request)
             )
             outcome.report, binding = finalize_report(outcome.report, evidence)
             outcome.usage.update(binding)
+            workspace = None
+            if request.structured_reading:
+                workspace = build_workspace(
+                    outcome.report,
+                    evidence,
+                    outcome.reading,
+                    outcome.research_plan,
+                )
+                workspace["semantic_review"] = outcome.semantic_review or {
+                    "status": "not_requested",
+                    "assessments": [],
+                    "reviewer_kind": "model",
+                }
             status = (
                 TaskStatus.COMPLETED
                 if outcome.report.coverage == "sufficient"
                 else TaskStatus.PARTIAL
             )
             await self.repo.finish(
-                task_id, self.owner, status, report=outcome.report.model_dump(), usage=outcome.usage
+                task_id,
+                self.owner,
+                status,
+                report=outcome.report.model_dump(),
+                usage=outcome.usage,
+                workspace=workspace,
             )
+            if (
+                self.settings.training_capture_enabled
+                and task["mode"] == "live"
+                and outcome.training_capture
+            ):
+                # Capturing is ancillary: a disk failure must never replace a saved report
+                # with a failed task, and failed/cancelled/uncommitted runs produce no capture.
+                try:
+                    await asyncio.to_thread(
+                        capture.write_capture,
+                        self.settings.training_capture_dir,
+                        {
+                            **outcome.training_capture,
+                            "task_id": task_id,
+                            "mode": task["mode"],
+                            "status": str(status),
+                            "request": request.model_dump(mode="json"),
+                            "report": outcome.report.model_dump(mode="json"),
+                        },
+                    )
+                except Exception as error:
+                    logger.error(
+                        "training_capture_failed task=%s type=%s", task_id, type(error).__name__
+                    )
         except asyncio.CancelledError:
+            await mark_unknown_usage()
             logger.info("task_interrupted task=%s", task_id)
             if self.stopping.is_set():
                 raise
         except LeaseLost:
+            await mark_unknown_usage()
             logger.info("lease_lost task=%s", task_id)
         except Exception as exc:
+            await mark_unknown_usage()
             if isinstance(exc, TimeoutError):
                 message = "任务达到时间上限；已保存证据可在重试时复用"
             elif isinstance(exc, ResearchError):

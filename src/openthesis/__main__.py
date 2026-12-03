@@ -12,12 +12,15 @@ from typing import Any
 import uvicorn
 from pydantic import ValidationError
 
+from openthesis.benchmark_cli import add_benchmark_parser, run_benchmark_cli
 from openthesis.config import Settings
 from openthesis.domain import ResearchError
 from openthesis.evaluation import EvaluationSuite, evaluate_suite
+from openthesis.evaluation_materials_cli import add_materials_parser, run_materials_cli
 from openthesis.guidance import GuidanceService, load_catalog, search_local_guidance
 from openthesis.knowledge_pack import build_pack, default_guidance_controls, evaluate_guidance
 from openthesis.mcp.validation import check_research_mcp
+from openthesis.training_cli import add_training_parser, run_training
 from openthesis.validation import check_public_source, configuration_report
 
 MAX_SUITE_BYTES = 5_000_000
@@ -96,8 +99,17 @@ def run_cli(argv: Sequence[str] | None = None) -> int:
     controls = knowledge_commands.add_parser("evaluate", help="Evaluate local retrieval controls")
     controls.add_argument("--suite", type=Path, help="Override the packaged retrieval controls")
     controls.add_argument("--output", type=Path)
+    add_training_parser(commands)
+    add_benchmark_parser(commands)
+    add_materials_parser(commands)
     args = parser.parse_args(argv)
     try:
+        if args.command == "training":
+            return run_training(args)
+        if args.command == "benchmark":
+            return run_benchmark_cli(args)
+        if args.command == "evaluation-materials":
+            return run_materials_cli(args)
         if args.command == "knowledge":
             catalog = load_catalog()
             if args.knowledge_command == "build":

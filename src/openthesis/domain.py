@@ -5,7 +5,7 @@ from enum import StrEnum
 from hashlib import sha256
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
@@ -33,6 +33,12 @@ class ResearchRequest(BaseModel):
         default_factory=list, max_length=8
     )
     allow_cloud_knowledge: bool = False
+    structured_reading: bool = False
+    subquestions: list[Annotated[Text, Field(max_length=500)]] = Field(
+        default_factory=list, max_length=6
+    )
+    source_scope: Literal["open", "frozen"] = "open"
+    semantic_review: bool = False
 
 
 class Paper(BaseModel):
@@ -56,6 +62,7 @@ class Evidence(BaseModel):
     text: str
     content_hash: str = ""
     snapshot_sha256: str = Field(default="", pattern=r"^(?:[a-f0-9]{64})?$")
+    parser_version: str = ""
 
     def with_hash(self) -> "Evidence":
         return self.model_copy(update={"content_hash": sha256(self.text.encode()).hexdigest()})
@@ -77,12 +84,30 @@ class Claim(BaseModel):
     citations: list[Citation] = Field(default_factory=list, max_length=12)
 
 
+def validate_decision(decision: str, reason: str, claims: list[Any], coverage: str) -> None:
+    if decision == "answer":
+        if not claims or reason.strip():
+            raise ValueError("An answer requires cited claims and no abstention reason")
+    elif decision == "insufficient_evidence":
+        if claims or not reason.strip() or coverage != "limited":
+            raise ValueError("Abstention requires a reason, no factual claims and limited coverage")
+    else:
+        raise ValueError("Unknown report decision")
+
+
 class Report(BaseModel):
     summary: Text
     coverage: Literal["sufficient", "limited"] = "limited"
-    claims: list[Claim] = Field(min_length=1, max_length=30)
+    claims: list[Claim] = Field(default_factory=list, max_length=30)
     limitations: list[str] = Field(default_factory=list)
     open_questions: list[str] = Field(default_factory=list)
+    decision: Literal["answer", "insufficient_evidence"] = "answer"
+    abstention_reason: str = Field(default="", max_length=2000)
+
+    @model_validator(mode="after")
+    def decision_contract(self) -> "Report":
+        validate_decision(self.decision, self.abstention_reason, self.claims, self.coverage)
+        return self
 
 
 @dataclass(frozen=True)
@@ -112,6 +137,8 @@ class CitationIssue:
             "not_read": "引用位置尚未读取，请选择提供的原文片段",
             "schema_invalid": "报告结构无法解析，请按成对引用格式重新生成",
             "coverage_pdf": "充分覆盖需要论文 PDF 原文支持",
+            "decision_invalid": "结论与证据不足状态不一致",
+            "structure_invalid": "阅读产物的事实引用或比较条件无效",
         }
         prefix = f"第{self.claim_index + 1}条主张" if self.claim_index is not None else "报告"
         if self.citation_index is not None:
@@ -123,6 +150,10 @@ def report_issues(report: Report, evidence: list[Evidence]) -> list[CitationIssu
     """Structured provenance issues; no semantic entailment judgement."""
     known = {item.id: item for item in evidence}
     errors: list[CitationIssue] = []
+    try:
+        validate_decision(report.decision, report.abstention_reason, report.claims, report.coverage)
+    except ValueError:
+        errors.append(CitationIssue("decision_invalid", None))
     for claim_index, claim in enumerate(report.claims):
         if claim.kind == "author_result" and not any(
             known.get(key) and known[key].source_kind == "pdf" for key in claim.evidence_ids
@@ -207,6 +238,14 @@ def finalize_report(report: Report, evidence: list[Evidence]) -> tuple[Report, d
     errors = report_issues(report, evidence)
     if errors:
         raise ReportValidationError(errors)
+    if report.decision == "insufficient_evidence":
+        return report.model_copy(update={"summary": "现有证据不足，暂不形成结论。"}), {
+            "summary_policy": "abstention_v1",
+            "summary_claim_indexes": [],
+            "semantic_validation": "not_applicable",
+            "citation_check": "provenance_only",
+            "citation_spans": [],
+        }
     selected: list[int] = []
     seen: set[str] = set()
     for index, claim in enumerate(report.claims):

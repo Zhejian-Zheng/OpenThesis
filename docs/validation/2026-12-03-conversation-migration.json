@@ -1,0 +1,6 @@
+{
+  "sqlite_upgrade_downgrade_upgrade": "passed",
+  "sqlite_foreign_keys": "passed",
+  "postgresql_offline_ddl": "passed",
+  "postgresql_live": "not_run"
+}

@@ -22,10 +22,12 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.responses import Response
 
 from openthesis.config import Settings
+from openthesis.conversation_api import register_conversation_routes
 from openthesis.demo import DemoEngine
 from openthesis.domain import MemoryInput, Paper, ResearchError, ResearchRequest
 from openthesis.guidance import GuidanceService
 from openthesis.knowledge import DifyClient, KnowledgeService
+from openthesis.memory_api import register_memory_routes
 from openthesis.research.context import evidence_excerpt
 from openthesis.research.documents import (
     paper_from_url,
@@ -38,6 +40,7 @@ from openthesis.research.sources import ArxivClient
 from openthesis.storage import Repository
 from openthesis.streaming import task_events
 from openthesis.worker import Worker
+from openthesis.workspace_api import register_workspace_routes
 
 WEB = Path(__file__).parent / "web"
 logger = logging.getLogger(__name__)
@@ -107,6 +110,16 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
     app = FastAPI(
         title="OpenThesis", version="0.1.0", lifespan=lifespan, docs_url=None, redoc_url=None
     )
+    app.state.settings = settings
+    app.state.live_ready = (
+        settings.mode == "demo"
+        or engine is not None
+        or bool(settings.openai_api_key and settings.model)
+    )
+    register_workspace_routes(app)
+    if settings.conversations_enabled:
+        register_conversation_routes(app)
+        register_memory_routes(app)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
     app.mount("/assets", StaticFiles(directory=WEB), name="assets")
 
@@ -185,6 +198,7 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
         return {
             "status": "ok",
             "mode": settings.mode,
+            "conversations_available": settings.conversations_enabled,
             "knowledge_backend": settings.knowledge_backend,
             "guidance_backend": settings.guidance_backend,
             "guidance_enabled": settings.guidance_enabled,
@@ -241,7 +255,22 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
 
     @app.get("/api/tasks")
     async def list_tasks() -> list[dict[str, Any]]:
-        return await app.state.repo.list_tasks()
+        from sqlalchemy import select
+
+        from openthesis.conversation_store import ConversationTurnRow
+
+        tasks = await app.state.repo.list_tasks()
+        async with app.state.repo.sessions() as session:
+            links = dict(
+                (
+                    await session.execute(
+                        select(
+                            ConversationTurnRow.task_id, ConversationTurnRow.conversation_id
+                        ).where(ConversationTurnRow.task_id.in_([task["id"] for task in tasks]))
+                    )
+                ).all()
+            )
+        return [{**task, "conversation_id": links.get(task["id"])} for task in tasks]
 
     @app.get("/api/tasks/{task_id}")
     async def task_detail(task_id: UUID) -> dict[str, Any]:
@@ -261,7 +290,13 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
         require_live_ready()
         if task["mode"] != settings.mode:
             raise HTTPException(409, "请切换回任务原本的运行模式再重试")
-        if not await app.state.repo.retry(str(task_id)):
+        from openthesis.conversation_store import ConversationConflict
+
+        try:
+            retried = await app.state.repo.retry(str(task_id))
+        except ConversationConflict as error:
+            raise HTTPException(409, str(error)) from None
+        if not retried:
             raise HTTPException(409, "只有失败、取消或证据有限的任务可以重试")
         return await require_task(task_id)
 
@@ -352,8 +387,22 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
         return FileResponse(path, media_type="application/pdf", filename="paper.pdf")
 
     @app.get("/api/tasks/{task_id}/report.md", response_class=PlainTextResponse)
-    async def report(task_id: UUID) -> PlainTextResponse:
+    async def report(
+        task_id: UUID, revision: int | None = Query(default=None, ge=1)
+    ) -> PlainTextResponse:
         task = await require_task(task_id)
+        from openthesis.workspace_export import workspace_markdown
+        from openthesis.workspace_storage import get_workspace
+
+        workspace = await get_workspace(app.state.repo, str(task_id), revision)
+        if revision is not None and workspace is None:
+            raise HTTPException(404, "工作台版本不存在")
+        if workspace is not None:
+            filename = f"research-{task_id}-v{workspace['revision']}.md"
+            return PlainTextResponse(
+                workspace_markdown(task["request"]["topic"], workspace),
+                headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+            )
         result = task["report"]
         if not result:
             raise HTTPException(409, "报告尚未完成")
@@ -363,11 +412,15 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
             f"运行模式：{task['mode']}",
             "原文引用经过机械校验；语义支持仍需核验。",
             "覆盖：模型判断充分。" if result.get("coverage") == "sufficient" else "覆盖：有限。",
-            "摘要绑定已引用主张。"
+            "证据不足，不形成结论。"
+            if result.get("decision") == "insufficient_evidence"
+            else "摘要绑定已引用主张。"
             if task["usage"].get("summary_policy") == "claim_bound_v1"
             else "旧版摘要未做主张绑定。",
             "",
-            result["summary"],
+            result.get("abstention_reason", "")
+            if result.get("decision") == "insufficient_evidence"
+            else result["summary"],
             "",
             "## 研究发现",
             "",

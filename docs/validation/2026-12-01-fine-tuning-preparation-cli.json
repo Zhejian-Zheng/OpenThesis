@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-01",
+  "scope": "synthetic_scripted_cli_acceptance_not_real_training_or_human_quality",
+  "external_model_called": false,
+  "training_started": false,
+  "production_database_modified": false,
+  "checks": [
+    {
+      "command": "openthesis training demo",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0
+    },
+    {
+      "command": "openthesis training validate",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1
+    },
+    {
+      "command": "openthesis training review",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0
+    },
+    {
+      "command": "openthesis training validate",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0
+    },
+    {
+      "command": "openthesis training export",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0
+    },
+    {
+      "command": "openthesis training withdraw",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0
+    },
+    {
+      "command": "openthesis training validate",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1
+    },
+    {
+      "command": "openthesis training export",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2
+    },
+    {
+      "command": "openthesis training export",
+      "expected_exit_code": 3,
+      "actual_exit_code": 3
+    },
+    {
+      "command": "openthesis training validate",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1
+    },
+    {
+      "command": "openthesis benchmark validate",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0
+    },
+    {
+      "command": "openthesis benchmark blind",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0
+    },
+    {
+      "command": "openthesis benchmark blind",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0
+    },
+    {
+      "command": "openthesis benchmark score",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2
+    },
+    {
+      "command": "openthesis benchmark score",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1
+    }
+  ],
+  "scripted_sdk_strategies": [
+    "agent",
+    "direct"
+  ],
+  "scripted_sdk_completed": 2,
+  "real_human_reviews": 0,
+  "synthetic_export_manifest_verified": true,
+  "unreviewed_outputs_not_scored_correct": true,
+  "post_review_plan_integrity": {
+    "truncated_run_rejected": true,
+    "plan_persisted": true,
+    "cli_json_roundtrip": true,
+    "planned_outputs": 2,
+    "missing_reviews": 2,
+    "score_exit_code": 1,
+    "injected_model_only": true
+  }
+}

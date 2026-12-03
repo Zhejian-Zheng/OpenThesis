@@ -1,0 +1,81 @@
+{
+  "checks": [
+    {
+      "name": "new research creates conversation and preserves structured request",
+      "status": "passed"
+    },
+    {
+      "name": "continuous notes are visible while internal logs stay expandable",
+      "status": "passed"
+    },
+    {
+      "name": "attempt and stream guards plus event IDs deduplicate drafts",
+      "status": "passed"
+    },
+    {
+      "name": "ten completed turns keep composer and formal messages",
+      "status": "passed"
+    },
+    {
+      "name": "in flight questions queue with cancellation and draft retained",
+      "status": "passed"
+    },
+    {
+      "name": "selected claim binds displayed historical version and safe original text",
+      "status": "passed"
+    },
+    {
+      "name": "memory changes refresh stale references without completing queued turns",
+      "status": "passed"
+    },
+    {
+      "name": "failed message retry reuses idempotency key and keeps input",
+      "status": "passed"
+    },
+    {
+      "name": "late artifact revision cannot replace newer requested revision",
+      "status": "passed"
+    },
+    {
+      "name": "source expansion requires explicit selection",
+      "status": "passed"
+    },
+    {
+      "name": "stream reconnect resumes cursor and snapshot keeps existing messages",
+      "status": "passed"
+    },
+    {
+      "name": "scoped memory revoke refreshes revision on conflict",
+      "status": "passed"
+    },
+    {
+      "name": "late conversation response cannot overwrite new selection or its input",
+      "status": "passed"
+    },
+    {
+      "name": "superseded reply stays auditable while fresh attempt drafts remain visible",
+      "status": "passed"
+    },
+    {
+      "name": "acknowledgement without report keeps conversation open",
+      "status": "passed"
+    },
+    {
+      "name": "pagination restores all messages beyond first two hundred",
+      "status": "passed"
+    },
+    {
+      "name": "legacy task remains readable and explicitly continues in conversation",
+      "status": "passed"
+    },
+    {
+      "name": "responsive page stays inside viewport",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  }
+}

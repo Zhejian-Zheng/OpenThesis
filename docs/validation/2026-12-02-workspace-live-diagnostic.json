@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-02T02:41:24.902180+00:00",
+  "execution_backend": "configured_provider",
+  "suite_file_sha256": "b334b277a2b5c6fc2d806db5f42e5ee0c623c41e1ce907996cdf0aab033c472d",
+  "model": "deepseek-flash",
+  "context_max_input_bytes": 48000,
+  "context_window_budget_tokens": 64000,
+  "paper_versions": {
+    "react": "2210.03629v3",
+    "reflexion": "2303.11366v4"
+  },
+  "parsed_pages": 52,
+  "budget": {
+    "max_turns": 6,
+    "max_tool_calls": 8,
+    "timeout_seconds": 180
+  },
+  "human_review": "unreviewed",
+  "quality_score": null,
+  "status": "failed",
+  "error_type": "ReportValidationError",
+  "usage": {
+    "model_requests": 5,
+    "tool_calls": 6,
+    "total_tokens": 43087,
+    "citation_repairs": null
+  },
+  "within_budget": true,
+  "output_validation_diagnostics": [
+    {
+      "output_bytes": 10863,
+      "first_character": "I",
+      "validation_errors": [
+        {
+          "type": "json_invalid",
+          "location": []
+        }
+      ],
+      "json_valid": false
+    },
+    {
+      "output_bytes": 311,
+      "first_character": "<",
+      "validation_errors": [
+        {
+          "type": "json_invalid",
+          "location": []
+        }
+      ],
+      "json_valid": false
+    }
+  ]
+}

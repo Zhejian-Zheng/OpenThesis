@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "name": "Synthetic fixture, not a quality benchmark",
+  "version": "synthetic-v1",
+  "papers": [
+    {
+      "id": "p1",
+      "group_id": "synthetic-family",
+      "version": "v1",
+      "title": "Synthetic checkpoints",
+      "source_url": "frozen://synthetic-paper",
+      "parser_version": "synthetic-text-v1",
+      "pages": [
+        {
+          "id": "e1",
+          "page": 1,
+          "text": "The method uses persistent checkpoints.",
+          "content_sha256": "2d9b638060ced7ab79eb8939f7100a41bd15d1a30b29554cb6229f9eea6f0f12"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "question": "How is state preserved?",
+      "paper_ids": [
+        "p1"
+      ],
+      "split": "test"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from openthesis.domain import (
     Citation,
@@ -13,7 +13,10 @@ from openthesis.domain import (
     ReportValidationError,
     Text,
     finalize_report,
+    validate_decision,
 )
+from openthesis.research.planning import QuestionAnswerDraft
+from openthesis.workspace import ReadingDraft
 
 
 class DraftClaim(BaseModel):
@@ -28,9 +31,21 @@ class ReportDraft(BaseModel):
     model_config = ConfigDict(extra="forbid")
     summary: Text
     coverage: Literal["sufficient", "limited"] = "limited"
-    claims: list[DraftClaim] = Field(min_length=1, max_length=30)
+    claims: list[DraftClaim] = Field(default_factory=list, max_length=30)
     limitations: list[str] = Field(default_factory=list)
     open_questions: list[str] = Field(default_factory=list)
+    decision: Literal["answer", "insufficient_evidence"] = "answer"
+    abstention_reason: str = Field(default="", max_length=2000)
+
+    @model_validator(mode="after")
+    def decision_contract(self) -> "ReportDraft":
+        validate_decision(self.decision, self.abstention_reason, self.claims, self.coverage)
+        return self
+
+
+class StructuredReportDraft(ReportDraft):
+    reading: ReadingDraft = Field(default_factory=ReadingDraft)
+    question_answers: list[QuestionAnswerDraft] = Field(default_factory=list, max_length=6)
 
 
 class CitationLedger:
@@ -126,5 +141,7 @@ def materialize_report(
         claims=claims,
         limitations=draft.limitations,
         open_questions=draft.open_questions,
+        decision=draft.decision,
+        abstention_reason=draft.abstention_reason,
     )
     return finalize_report(report, evidence)[0]

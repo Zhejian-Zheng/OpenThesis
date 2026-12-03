@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "scope": "fine_tuning_preparation_engineering_not_weight_training_or_real_semantic_evaluation",
+  "application_code_changed": true,
+  "environment_file_changed": false,
+  "production_database_modified": false,
+  "service_restarted": false,
+  "real_generation_model_called": false,
+  "training_started": false,
+  "real_human_labels_created": false,
+  "training_dependencies_added": false,
+  "checks": [
+    {
+      "command": ".venv/bin/python -m pytest -q",
+      "exit_code": 0,
+      "passed": 262,
+      "duration_seconds": 20.97,
+      "log": "docs/validation/2026-12-01-fine-tuning-preparation-tests.txt"
+    },
+    {
+      "command": ".venv/bin/ruff check .",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/ruff format --check .",
+      "exit_code": 0,
+      "files": 122
+    },
+    {
+      "command": "node --check src/openthesis/web/app.js",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python -m openthesis benchmark validate --suite evals/benchmark-example.json",
+      "exit_code": 0,
+      "scope": "synthetic_contract_only"
+    },
+    {
+      "command": ".venv/bin/python -m openthesis doctor --require-live",
+      "exit_code": 0,
+      "external_connections_verified": false,
+      "training_capture_enabled": false,
+      "report_model_enabled": false
+    }
+  ],
+  "cli_acceptance": "docs/validation/2026-12-01-fine-tuning-preparation-cli.json",
+  "independent_review_findings": [
+    {
+      "finding": "capture_preparation_failure_changed_research_outcome",
+      "status": "fixed_and_reverified"
+    },
+    {
+      "finding": "supported_non_arxiv_urls_blocked_by_training_family_gate",
+      "status": "fixed_and_reverified"
+    },
+    {
+      "finding": "truncated_benchmark_outputs_shrank_planned_denominator",
+      "status": "fixed_and_reverified"
+    }
+  ],
+  "document_checks": {
+    "utf8": true,
+    "newlines_and_whitespace": true,
+    "fences_balanced": true,
+    "local_links_checked": 5
+  },
+  "source_sha256": {
+    "src/openthesis/capture.py": "30610fa82feb9bd17766ca529d5207c0ae99c0c80b3e13bbea43bae7bf222f34",
+    "src/openthesis/training.py": "0fef59b17692bf9ba34caf43d4b801ac4c1af411574584a347c96ad60721ca6c",
+    "src/openthesis/training_cli.py": "1a6a2d936969012915d1d386965c0f68a4057a8127b2313f7be657a75dd43643",
+    "src/openthesis/benchmark.py": "d696dfbc61aaa8546e570c4b82e3bb74361d7edd1ba8caa5c5e97f8e763789a9",
+    "src/openthesis/benchmark_cli.py": "d8cadd8890330c2ae757052d11acc627b8afb7ceaaf0392e68689b109c0dc945",
+    "src/openthesis/config.py": "ce8ca386c936944347f2086f016941ec985a97dc821067afc57ec85a5f815d64",
+    "src/openthesis/domain.py": "ff40c9bbb614250da3373b27f5acaf25b32d389e0caee1ac29663fdc6e96eac4",
+    "src/openthesis/__main__.py": "8d9ae25faf9fcc94dd84c342af7e473089c6b14996c3651f58b0b441a887c707",
+    "src/openthesis/validation.py": "948221dac6af94d31b34929e8beed3d391eeb17227a4147ab85b47dabf43515f",
+    "src/openthesis/research/engine.py": "bcdc1a2bec515a992078ee4695a9610a11649b66f45a78a3410243be93a85925",
+    "src/openthesis/research/context.py": "c7b343ec7aee7b6b19c10d7d80f7e8b0c606a556278c9c33e6963b24ea76c05b",
+    "src/openthesis/worker.py": "cc3a44276d5cd4042a1f4c3be59d9d9da0c9550992c171042aca164ee831befd",
+    "tests/test_training.py": "498872cb45192deee1930c41338c40e6e5ff696f552549e4aa76f71d1bf11a17",
+    "tests/test_benchmark.py": "fbfa46efd1074f8f009df4727f542a0b0543ba14b751e37f7adb104da3ea439c",
+    "tests/test_preparation_engine.py": "e5106ed81e054650e46253462ee1c42f632113975ca77ee1212c623c96663421"
+  },
+  "artifacts": [
+    "docs/fine-tuning-preparation.md",
+    "docs/reviews/2026-12-01-fine-tuning-preparation.md",
+    "docs/superpowers/plans/2026-12-01-fine-tuning-preparation.md",
+    "docs/validation/2026-12-01-fine-tuning-preparation-tests.txt",
+    "docs/validation/2026-12-01-fine-tuning-preparation-cli.json",
+    "evals/benchmark-example.json"
+  ],
+  "remaining_external_requirements": [
+    "human_reviewed_real_samples_and_training_rights",
+    "frozen_real_semantic_baseline",
+    "selected_base_revision_template_hardware",
+    "training_environment_and_adapter_quality_evaluation"
+  ],
+  "limitations": [
+    "file_based_withdrawal_does_not_recall_old_copies_or_trained_weights",
+    "unprovided_aliases_and_near_duplicates_need_human_review",
+    "neutral_training_text_needs_model_specific_template_and_serving_alignment",
+    "token_limit_is_post_response_observation",
+    "human_scores_are_output_level_single_or_external_adjudication",
+    "pure_no_evidence_abstention_has_no_separate_ReportDraft_protocol"
+  ]
+}
